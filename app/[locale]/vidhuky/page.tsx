@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
-import { BASE_URL, LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
 import { testimonialsFor } from '../../../lib/testimonials';
 
 const SLUG = 'vidhuky';
@@ -54,23 +54,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = content[locale];
   const videos = testimonialsFor(locale);
 
-  const reviewsJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: t.business,
-    url: BASE_URL,
-    review: videos.map((v) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: v.name ?? t.client },
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      reviewBody: t.reviewBody,
-    })),
-  };
 
   return (
     <ServiceShell
       locale={locale} slug={SLUG} breadcrumb={t.breadcrumb} serviceDescription={t.metaDescription} wide
-      extraJsonLd={[reviewsJsonLd]}
       hero={
         <div className="text-center mb-12">
           <span className="text-xs font-semibold tracking-widest text-green-400 uppercase">{t.kicker}</span>
