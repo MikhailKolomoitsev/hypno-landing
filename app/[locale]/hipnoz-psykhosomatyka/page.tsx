@@ -69,7 +69,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Симптом із чіткою історією (з\'явився після конкретної події) зазвичай потребує 2–4 сесій. Хронічна психосоматика з багаторічною історією — 4–6. Для СПК та шкірних проявів ефект часто накопичується: помітні зміни після 2–3 зустрічей, стійкий результат — після курсу.'],
+        paragraphs: ['Симптом із чіткою історією (з\'явився після конкретної події) зазвичай потребує 6–8 сесій. Хронічна психосоматика з багаторічною історією може потребувати більше. Для СПК та шкірних проявів ефект часто накопичується: помітні зміни після 2–3 зустрічей, стійкий результат — після курсу.'],
       },
     ],
     faq: [
@@ -138,7 +138,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сеансов нужно',
-        paragraphs: ['Симптом с чёткой историей (появился после конкретного события) обычно требует 2–4 сессий. Хроническая психосоматика с многолетней историей — 4–6. Для СРК и кожных проявлений эффект часто накапливается: заметные изменения после 2–3 встреч, устойчивый результат — после курса.'],
+        paragraphs: ['Симптом с чёткой историей (появился после конкретного события) обычно требует 6–8 сессий. Хроническая психосоматика с многолетней историей может потребовать больше. Для СРК и кожных проявлений эффект часто накапливается: заметные изменения после 2–3 встреч, устойчивый результат — после курса.'],
       },
     ],
     faq: [
@@ -207,7 +207,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['A symptom with a clear history (appeared after a specific event) usually takes 2–4 sessions. Chronic psychosomatics with a long history, 4–6. For IBS and skin conditions the effect often accumulates: noticeable change after 2–3 meetings, a lasting result after the course.'],
+        paragraphs: ['A symptom with a clear history (appeared after a specific event) usually takes 6–8 sessions. Chronic psychosomatics with a long history may need more. For IBS and skin conditions the effect often accumulates: noticeable change after 2–3 meetings, a lasting result after the course.'],
       },
     ],
     faq: [

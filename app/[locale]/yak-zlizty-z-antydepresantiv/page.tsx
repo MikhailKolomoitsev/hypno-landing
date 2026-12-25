@@ -58,7 +58,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'Як виглядає оптимальний сценарій',
         bullets: [
-          'Ви приймаєте препарат і паралельно починаєте гіпнотерапію (4–6 сесій).',
+          'Ви приймаєте препарат і паралельно починаєте гіпнотерапію (6–8 сесій).',
           'Стан стабілізується: сон, енергія, реакції на стрес змінюються без залежності від дози.',
           'Ви обговорюєте з психіатром готовність до зниження і отримуєте схему.',
           'У період зниження — 1–2 підтримувальні сесії та техніки самогіпнозу щодня.',
@@ -121,7 +121,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'Как выглядит оптимальный сценарий',
         bullets: [
-          'Вы принимаете препарат и параллельно начинаете гипнотерапию (4–6 сессий).',
+          'Вы принимаете препарат и параллельно начинаете гипнотерапию (6–8 сессий).',
           'Состояние стабилизируется: сон, энергия, реакции на стресс меняются без зависимости от дозы.',
           'Вы обсуждаете с психиатром готовность к снижению и получаете схему.',
           'В период снижения — 1–2 поддерживающие сессии и техники самогипноза ежедневно.',
@@ -184,7 +184,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'What the optimal scenario looks like',
         bullets: [
-          'You continue your medication and start hypnotherapy in parallel (4–6 sessions).',
+          'You continue your medication and start hypnotherapy in parallel (6–8 sessions).',
           'Your state stabilizes: sleep, energy and stress responses change independently of the dose.',
           'You discuss readiness to taper with your psychiatrist and receive a schedule.',
           'During the taper: 1–2 supportive sessions and daily self-hypnosis techniques.',

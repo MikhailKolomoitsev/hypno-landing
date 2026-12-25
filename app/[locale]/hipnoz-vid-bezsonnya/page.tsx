@@ -48,7 +48,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Психофізіологічне безсоння зазвичай потребує 2–4 сесій. Перші зміни — легше засинання, менше нічних пробуджень — більшість помічає вже після першої. Якщо безсоння є частиною депресії або тривожного розладу, роботи більше: 4–6 зустрічей.'],
+        paragraphs: ['Психофізіологічне безсоння зазвичай потребує 6–8 сесій. Перші зміни — легше засинання, менше нічних пробуджень — більшість помічає вже після першої. Якщо безсоння є частиною депресії або тривожного розладу, роботи може бути більше.'],
         callout: 'Безсоння може бути симптомом апное сну, гормональних порушень, побічною дією ліків. Якщо ви хропите, прокидаєтеся з головним болем або безсоння з\'явилося раптово разом з іншими симптомами — спочатку до лікаря.',
       },
     ],
@@ -98,7 +98,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сеансов нужно',
-        paragraphs: ['Психофизиологическая бессонница обычно требует 2–4 сессий. Первые изменения — легче засыпание, меньше ночных пробуждений — большинство замечает уже после первой. Если бессонница — часть депрессии или тревожного расстройства, работы больше: 4–6 встреч.'],
+        paragraphs: ['Психофизиологическая бессонница обычно требует 6–8 сессий. Первые изменения — легче засыпание, меньше ночных пробуждений — большинство замечает уже после первой. Если бессонница — часть депрессии или тревожного расстройства, работы может быть больше.'],
         callout: 'Бессонница может быть симптомом апноэ сна, гормональных нарушений, побочным действием лекарств. Если вы храпите, просыпаетесь с головной болью или бессонница появилась внезапно вместе с другими симптомами — сначала к врачу.',
       },
     ],
@@ -148,7 +148,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['Psychophysiological insomnia usually takes 2–4 sessions. The first changes, easier sleep onset and fewer night wakings, are noticed by most people after the first one. If insomnia is part of depression or an anxiety disorder, there is more work: 4–6 meetings.'],
+        paragraphs: ['Psychophysiological insomnia usually takes 6–8 sessions. The first changes, easier sleep onset and fewer night wakings, are noticed by most people after the first one. If insomnia is part of depression or an anxiety disorder, there may be more work.'],
         callout: 'Insomnia can be a symptom of sleep apnea, hormonal disorders or a side effect of medication. If you snore, wake with headaches, or the insomnia appeared suddenly alongside other symptoms, see a doctor first.',
       },
     ],

@@ -29,7 +29,7 @@ const content = {
     remember1: 'Ні. Часто клієнти самі не знають, що лежить в основі їхньої проблеми. Це і є мета регресії — знайти те, що підсвідомість приховує від свідомого розуму.',
     remember2: 'Якщо подія «відкрилась» — це не означає, що вам доведеться її «переживати» знову в усій силі. Терапевт контролює рівень емоційного залучення і підтримує безпечний простір.',
     countTitle: 'Скільки потрібно сесій?',
-    count: 'Регресивний гіпноз — це не курс, а окрема техніка. Зазвичай 1–3 сесії для роботи з конкретним запитом. Кожна сесія завершена сама по собі.',
+    count: 'Регресивний гіпноз — це не курс, а окрема техніка. Зазвичай 6–8 сесій для роботи з конкретним запитом. Кожна сесія завершена сама по собі.',
     ctaTitle: 'Хочете спробувати регресивний гіпноз?', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно розберу вашу ситуацію',
   },
   ru: {
@@ -54,7 +54,7 @@ const content = {
     remember1: 'Нет. Часто клиенты сами не знают, что лежит в основе их проблемы. Это и есть цель регрессии — найти то, что подсознание скрывает от сознательного ума.',
     remember2: 'Если событие «открылось» — это не значит, что вам придётся «переживать» его снова во всей силе. Терапевт контролирует уровень эмоциональной вовлечённости и поддерживает безопасное пространство.',
     countTitle: 'Сколько нужно сессий?',
-    count: 'Регрессивный гипноз — это не курс, а отдельная техника. Обычно 1–3 сессии для работы с конкретным запросом. Каждая сессия завершена сама по себе.',
+    count: 'Регрессивный гипноз — это не курс, а отдельная техника. Обычно 6–8 сессий для работы с конкретным запросом. Каждая сессия завершена сама по себе.',
     ctaTitle: 'Хотите попробовать регрессивный гипноз?', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно разберу вашу ситуацию',
   },
   en: {
@@ -79,7 +79,7 @@ const content = {
     remember1: 'No. Clients often do not know themselves what lies at the root of their problem. That is the point of regression: to find what the subconscious hides from the conscious mind.',
     remember2: 'If an event "opens up", it does not mean you will have to relive it at full intensity. The therapist controls the level of emotional involvement and maintains a safe space.',
     countTitle: 'How many sessions are needed',
-    count: 'Regression hypnosis is not a course but a standalone technique. Usually 1–3 sessions for a specific request. Each session is complete in itself.',
+    count: 'Regression hypnosis is not a course but a standalone technique. Usually 6–8 sessions for a specific request. Each session is complete in itself.',
     ctaTitle: 'Want to try regression hypnosis?', ctaBefore: 'Message me the code word', ctaAfter: 'and I will look at your situation for free',
   },
 } satisfies Record<Locale, unknown>;

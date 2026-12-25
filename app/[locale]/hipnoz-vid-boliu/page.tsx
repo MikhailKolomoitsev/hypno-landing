@@ -61,7 +61,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Для гострого стресового болю або мігреней часто достатньо 2–3 сесій. Хронічний біль із тривалою історією потребує 4–6 зустрічей із перервою в 1–2 тижні, щоб нові реакції закріпилися. Результат оцінюєте ви самі: шкала болю, кількість знеболювальних, якість сну.'],
+        paragraphs: ['Зазвичай це 6–8 сесій. При хронічному болі з тривалою історією зустрічі йдуть із перервою в 1–2 тижні, щоб нові реакції закріпилися. Результат оцінюєте ви самі: шкала болю, кількість знеболювальних, якість сну.'],
         callout: 'Гіпноз не прибирає біль, який сигналізує про реальне пошкодження і потребує лікування. Якщо біль з\'явився недавно, різко посилюється або супроводжується іншими симптомами — спочатку до лікаря.',
       },
     ],
@@ -123,7 +123,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сессий нужно',
-        paragraphs: ['Для острой стрессовой боли или мигреней часто достаточно 2–3 сессий. Хроническая боль с долгой историей требует 4–6 встреч с перерывом в 1–2 недели, чтобы новые реакции закрепились. Результат оцениваете вы сами: шкала боли, количество обезболивающих, качество сна.'],
+        paragraphs: ['Обычно это 6–8 сессий. При хронической боли с долгой историей встречи идут с перерывом в 1–2 недели, чтобы новые реакции закрепились. Результат оцениваете вы сами: шкала боли, количество обезболивающих, качество сна.'],
         callout: 'Гипноз не убирает боль, которая сигнализирует о реальном повреждении и требует лечения. Если боль появилась недавно, резко усиливается или сопровождается другими симптомами — сначала к врачу.',
       },
     ],
@@ -185,7 +185,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['For acute stress-related pain or migraines, 2–3 sessions are often enough. Chronic pain with a long history needs 4–6 meetings spaced 1–2 weeks apart so the new responses settle in. You judge the result yourself: pain scale, number of painkillers, sleep quality.'],
+        paragraphs: ['It is usually 6–8 sessions. With long-standing chronic pain the meetings are spaced 1–2 weeks apart so the new responses settle in. You judge the result yourself: pain scale, number of painkillers, sleep quality.'],
         callout: 'Hypnosis does not remove pain that signals real damage and needs treatment. If the pain is new, rapidly worsening or accompanied by other symptoms, see a doctor first.',
       },
     ],

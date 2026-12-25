@@ -114,9 +114,9 @@ export const ARTICLES: ArticleMeta[] = [
     published: '2026-10-13',
     modified: '2026-10-13',
     title: {
-      uk: 'Гіпноз від фобій і страхів: як прибрати страх за 1–3 сесії',
-      ru: 'Гипноз от фобий и страхов: как убрать страх за 1–3 сессии',
-      en: 'Hypnosis for Phobias and Fears: Removing Fear in 1–3 Sessions',
+      uk: 'Гіпноз від фобій і страхів: як прибрати страх за 6–8 сесій',
+      ru: 'Гипноз от фобий и страхов: как убрать страх за 6–8 сессий',
+      en: 'Hypnosis for Phobias and Fears: Removing Fear in 6–8 Sessions',
     },
     short: {
       uk: 'Чому логіка не допомагає проти фобії, що показують дослідження і як гіпноз перепрограмовує реакцію страху.',

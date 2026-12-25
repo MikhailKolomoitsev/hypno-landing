@@ -179,7 +179,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section className={section}>
           <Heading {...home.topics} />
-          <LinkCards items={TOPICS.map((x) => ({ href: `/${locale}/${x.slug}`, title: x.title[locale], text: x.sessions[locale] }))} />
+          <LinkCards items={TOPICS.map((x) => ({ href: `/${locale}/${x.slug}`, title: x.title[locale] }))} />
         </section>
 
         <section id="check" className={section}>

@@ -46,7 +46,7 @@ const content: Record<Locale, ArticleContent> = {
     "faq": [
       {
         "q": "Скільки потрібно зустрічей?",
-        "a": "Для конкретного страху орієнтир — 1–3 сеанси, але це залежить від людини."
+        "a": "Для конкретного страху орієнтир — 6–8 сеансів, але це залежить від людини."
       },
       {
         "q": "Чи допоможе це перед співбесідою або іспитом?",
@@ -99,7 +99,7 @@ const content: Record<Locale, ArticleContent> = {
     "faq": [
       {
         "q": "Сколько нужно встреч?",
-        "a": "Для конкретного страха ориентир — 1–3 сеанса, но это зависит от человека."
+        "a": "Для конкретного страха ориентир — 6–8 сеансов, но это зависит от человека."
       },
       {
         "q": "Поможет ли это перед собеседованием или экзаменом?",
@@ -152,7 +152,7 @@ const content: Record<Locale, ArticleContent> = {
     "faq": [
       {
         "q": "How many meetings does it take?",
-        "a": "For a specific fear the guide is 1–3 sessions, but it depends on the person."
+        "a": "For a specific fear the guide is 6–8 sessions, but it depends on the person."
       },
       {
         "q": "Does it help before an interview or exam?",

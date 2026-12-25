@@ -41,7 +41,7 @@
     "reason1Title": "You stay in control",
     "reason1Text": "You remain fully conscious and in control. No suggestions against your will — only what you yourself want to change.",
     "reason2Title": "Short-term work",
-    "reason2Text": "A few sessions are often enough. We work with the cause, not only the symptom.",
+    "reason2Text": "Usually 6–8 sessions. We work with the cause, not only the symptom.",
     "reason3Title": "Personalised approach",
     "reason3Text": "Every session is built around your specific request. No templates — only work tailored to your unique situation."
   },
@@ -57,7 +57,7 @@
     "q1": "Can you get stuck in hypnosis or lose control?",
     "a1": "No. Hypnosis is not sleep or loss of consciousness. You remain fully aware and can exit the trance at any moment. It's more like deep relaxation with focus.",
     "q2": "How many sessions are needed to see results?",
-    "a2": "Most clients notice tangible changes after just 1–2 sessions. Deeper transformation typically happens over 3–6 sessions, depending on the issue.",
+    "a2": "It is usually 6–8 sessions to lay the foundation. After that you see how it goes and come back if something comes up.",
     "q3": "What if I can't be hypnotised?",
     "a3": "Most people can enter a trance, though the depth varies. A light trance is often enough to work with. At the consultation we discuss whether the method suits you.",
     "q4": "Are online sessions as effective as in-person?",
@@ -74,9 +74,9 @@
     "q9": "Can hypnosis help me come off antidepressants?",
     "a9": "Tapering is led only by your psychiatrist; I do not change prescriptions. Hypnotherapy works with the cause of depression and supports you through the taper.",
     "q10": "Does hypnosis help with anxiety and panic attacks?",
-    "a10": "Yes. A 2019 meta-analysis: the average participant receiving hypnosis showed less anxiety than 79% of controls. Usually 3–5 sessions; a specific phobia, 1–3.",
+    "a10": "Yes. A 2019 meta-analysis: the average participant receiving hypnosis showed less anxiety than 79% of controls. Usually 6–8 sessions.",
     "q11": "Can insomnia be treated with hypnosis?",
-    "a11": "For psychophysiological insomnia, when the brain \"won't switch off\" because of anxiety and the \"bed = tension\" reflex, yes. In sleep-lab studies hypnotic suggestion increased the share of deep sleep. Usually 2–4 sessions."
+    "a11": "For psychophysiological insomnia, when the brain \"won't switch off\" because of anxiety and the \"bed = tension\" reflex, yes. In sleep-lab studies hypnotic suggestion increased the share of deep sleep. Usually 6–8 sessions."
   },
   "about": {
     "label": "About the specialist",
@@ -117,7 +117,7 @@
     "step2Title": "30 minutes, free",
     "step2Text": "We go through your situation, you ask questions, and we see whether the method suits you. No commitment.",
     "step3Title": "Sessions online or in person",
-    "step3Text": "Online you only need a quiet place and headphones. First changes are often noticeable after 1–2 sessions; deeper work takes 3–6 meetings."
+    "step3Text": "Online you only need a quiet place and headphones. It is usually 6–8 sessions."
   },
   "terms": {
     "title": "Price and terms",

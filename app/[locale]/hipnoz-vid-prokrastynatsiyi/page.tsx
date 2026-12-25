@@ -16,7 +16,7 @@ const references: Reference[] = [
 const content: Record<Locale, ArticleContent> = {
   uk: {
     metaTitle: 'Гіпноз від прокрастинації та самосаботажу: як зняти внутрішній опір | kolomoitsev.com',
-    metaDescription: 'Прокрастинація — не лінощі, а уникання емоції. Що показує метааналіз, чому списки справ не допомагають і як гіпнотерапія знімає підсвідомий опір за 2–4 сесії.',
+    metaDescription: 'Прокрастинація — не лінощі, а уникання емоції. Що показує метааналіз, чому списки справ не допомагають і як гіпнотерапія знімає підсвідомий опір за 6–8 сесій.',
     breadcrumb: 'Гіпноз від прокрастинації',
     titleLine1: 'Гіпноз від прокрастинації',
     titleLine2: 'та самосаботажу',
@@ -58,7 +58,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Зазвичай 2–4 сесії. Якщо прокрастинація стосується однієї конкретної сфери (диплом, бізнес-проєкт, книга) — часто достатньо двох. Якщо це загальний патерн, що охоплює все життя, — 3–4, бо працюємо з глибшим переконанням про себе. Перший результат більшість помічає за тиждень: завдання, яке лежало місяцями, раптом «просто робиться».'],
+        paragraphs: ['Зазвичай 6–8 сесій. Якщо це загальний патерн, що охоплює все життя, працюємо з глибшим переконанням про себе.'],
         callout: 'Якщо разом із прокрастинацією є постійна втома, втрата інтересу до всього, проблеми зі сном — це може бути депресія або СДУГ, а не прокрастинація як така. Тоді спочатку варто проконсультуватися з лікарем.',
       },
     ],
@@ -74,7 +74,7 @@ const content: Record<Locale, ArticleContent> = {
   },
   ru: {
     metaTitle: 'Гипноз от прокрастинации и самосаботажа: как снять внутреннее сопротивление | kolomoitsev.com',
-    metaDescription: 'Прокрастинация — не лень, а избегание эмоции. Что показывает метаанализ, почему списки дел не помогают и как гипнотерапия снимает подсознательное сопротивление за 2–4 сессии.',
+    metaDescription: 'Прокрастинация — не лень, а избегание эмоции. Что показывает метаанализ, почему списки дел не помогают и как гипнотерапия снимает подсознательное сопротивление за 6–8 сессий.',
     breadcrumb: 'Гипноз от прокрастинации',
     titleLine1: 'Гипноз от прокрастинации',
     titleLine2: 'и самосаботажа',
@@ -116,7 +116,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сеансов нужно',
-        paragraphs: ['Обычно 2–4 сессии. Если прокрастинация касается одной конкретной сферы (диплом, бизнес-проект, книга) — часто достаточно двух. Если это общий паттерн, охватывающий всю жизнь, — 3–4, потому что работаем с более глубоким убеждением о себе. Первый результат большинство замечает за неделю: задача, которая лежала месяцами, вдруг «просто делается».'],
+        paragraphs: ['Обычно 6–8 сессий. Если это общий паттерн, охватывающий всю жизнь, работаем с более глубоким убеждением о себе.'],
         callout: 'Если вместе с прокрастинацией есть постоянная усталость, потеря интереса ко всему, проблемы со сном — это может быть депрессия или СДВГ, а не прокрастинация как таковая. Тогда сначала стоит проконсультироваться с врачом.',
       },
     ],
@@ -132,7 +132,7 @@ const content: Record<Locale, ArticleContent> = {
   },
   en: {
     metaTitle: 'Hypnosis for Procrastination and Self-Sabotage: Removing Inner Resistance | kolomoitsev.com',
-    metaDescription: 'Procrastination is not laziness but emotional avoidance. What the meta-analysis shows, why to-do lists fail and how hypnotherapy removes subconscious resistance in 2–4 sessions.',
+    metaDescription: 'Procrastination is not laziness but emotional avoidance. What the meta-analysis shows, why to-do lists fail and how hypnotherapy removes subconscious resistance in 6–8 sessions.',
     breadcrumb: 'Hypnosis for procrastination',
     titleLine1: 'Hypnosis for Procrastination',
     titleLine2: 'and self-sabotage',
@@ -174,7 +174,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['Usually 2–4 sessions. If procrastination concerns one specific area (a thesis, a business project, a book), two are often enough. If it is a general pattern across your whole life, 3–4, because we work with a deeper belief about yourself. Most people notice the first result within a week: a task that sat for months suddenly "just gets done".'],
+        paragraphs: ['Usually 6–8 sessions. If it is a general pattern across your whole life, we work with a deeper belief about yourself.'],
         callout: 'If procrastination comes with constant fatigue, loss of interest in everything and sleep problems, it may be depression or ADHD rather than procrastination as such. Then it is worth consulting a doctor first.',
       },
     ],
