@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/neu/badge';
 import { Button } from '@/components/ui/neu/button';
 import { Card } from '@/components/ui/neu/card';
 import { ARTICLES, BASE_URL, LOCALES, TELEGRAM_URL, isLocale } from '@/lib/articles';
-import { SITE_NAME, STICKY_CTA } from '@/lib/pages';
+import { BRAND, JOB_TITLE, SITE_NAME, STICKY_CTA } from '@/lib/pages';
 import { testimonialsFor } from '@/lib/testimonials';
 import CertificateDialog from './components/CertificateDialog';
 import CtaButton from './components/CtaButton';
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `${BASE_URL}/${l}`])), 'x-default': `${BASE_URL}/uk` },
       types: { 'application/rss+xml': `${url}/feed.xml` },
     },
-    openGraph: { type: 'website', locale: OG_LOCALE[locale], url, siteName: `Hypnotherapy — Mykhailo Kolomoitsev`, title, description, images: [{ url: '/og-image.jpg', width: 1200, height: 630 }] },
+    openGraph: { type: 'website', locale: OG_LOCALE[locale], url, siteName: `${BRAND[locale]} — ${SITE_NAME[locale]}`, title, description, images: [{ url: '/og-image.jpg', width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title, description, images: ['/og-image.jpg'] },
   };
 }
@@ -79,7 +79,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     {
       '@context': 'https://schema.org', '@type': 'Person', '@id': `${BASE_URL}/#person`,
       name: SITE_NAME[locale], url: `${BASE_URL}/${locale}`, image: `${BASE_URL}/hero-photo.jpg`,
-      jobTitle: locale === 'en' ? 'Hypnotherapist' : locale === 'ru' ? 'Гипнотерапевт' : 'Гіпнотерапевт',
+      jobTitle: JOB_TITLE[locale],
       description: t('about.text'), telephone: '+380671867857',
       sameAs: [TELEGRAM_URL, 'https://wa.me/380671867857'], knowsLanguage: ['uk', 'ru', 'en'],
       knowsAbout: ['Hypnotherapy', 'Anxiety', 'Panic attacks', 'Chronic pain', 'Insomnia', 'Smoking cessation', 'Regression hypnosis'],
@@ -90,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     },
     {
       '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': `${BASE_URL}/#service`,
-      name: 'Hypnotherapy — Mykhailo Kolomoitsev', url: `${BASE_URL}/${locale}`, image: `${BASE_URL}/og-image.jpg`,
+      name: `${BRAND[locale]} — ${SITE_NAME[locale]}`, url: `${BASE_URL}/${locale}`, image: `${BASE_URL}/og-image.jpg`,
       telephone: '+380671867857', founder: { '@id': `${BASE_URL}/#person` }, areaServed: 'Worldwide',
       availableLanguage: ['uk', 'ru', 'en'],
       availableChannel: { '@type': 'ServiceChannel', serviceUrl: TELEGRAM_URL, name: 'Online (Zoom / Telegram)' },
@@ -199,6 +199,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Heading label={t('how.label')} title={t('how.title')} />
           <div className="mx-auto max-w-3xl">
             <Steps items={[1, 2, 3].map((i) => ({ title: t(`how.step${i}Title`), text: t(`how.step${i}Text`) }))} />
+            <p className="mt-6 text-center text-sm text-(--neu-text-muted)">{t('how.method')}</p>
           </div>
           <div className="mt-10">
             <Cards columns={3} items={[1, 2, 3].map((i) => ({ title: t(`stats.reason${i}Title`), text: t(`stats.reason${i}Text`) }))} />

@@ -1,12 +1,12 @@
 {
   "hero": {
-    "eyebrow": "Online hypnotherapist · Mykhailo Kolomoitsev",
-    "title1": "Anxiety, fear or self-sabotage?",
-    "title2": "Let’s work on the cause",
-    "subtitle": "Hypnotherapy for people who know what needs to change, but something inside keeps holding them back. The first step is a free 30-minute talk.",
+    "eyebrow": "Online and in person · Mykhailo Kolomoitsev",
+    "title1": "Deep work",
+    "title2": "with the subconscious",
+    "subtitle": "Anxiety, fear or self-sabotage? We find where the reaction comes from and work with the belief that triggers it. The first step is a free 30-minute talk.",
     "cta": "Book a free 30 minutes",
     "reviews": "Watch video reviews",
-    "chip1": "Certified Master Hypnotherapist",
+    "chip1": "Certificate from the International Academy of Hypnosis, London",
     "chip2": "100+ clients · 3+ years of practice",
     "chip3": "Online or in person · no pills",
     "formTitle": "Get the free guide",
@@ -30,7 +30,7 @@
     "item5": "You can't get rid of intrusive thoughts or habits",
     "item6": "You feel like you're living someone else's life",
     "footer": "This is not a character flaw or lack of willpower.",
-    "footerCont": "These are subconscious programs — and hypnotherapy works directly with them."
+    "footerCont": "These are subconscious programs — and they are exactly what we work with."
   },
   "video": {
     "title": "How it works",
@@ -66,13 +66,13 @@
     "a5": "If you feel no change after a session, I refund your money. Nobody can guarantee a cure or the same result for everyone.",
     "readMore": "Read more",
     "q6": "Does hypnosis help with depression?",
-    "a6": "For mild to moderate depressive states, yes, as a standalone method or alongside psychiatric treatment. A 2019 meta-analysis found the average hypnotherapy participant improved more than 76% of controls. For severe depression, a doctor comes first.",
+    "a6": "For mild to moderate depressive states, yes, as a standalone method or alongside psychiatric treatment. A 2019 meta-analysis found the average person who worked under hypnosis improved more than 76% of controls. For severe depression, a doctor comes first.",
     "q7": "Does hypnosis work for chronic pain?",
     "a7": "Yes, it is one of the best-researched areas: a meta-analysis of 85 trials confirms a reliable reduction in pain intensity. Hypnosis changes how the brain processes the pain signal and complements medical treatment.",
     "q8": "What are psychosomatic symptoms, and does hypnosis help?",
     "a8": "A psychosomatic symptom is real pain, spasm or rash triggered not by organ damage but by the nervous system responding to an unprocessed emotion. Hypnosis works with exactly that link, so for IBS, tension headaches or stress-related skin flare-ups it delivers good results.",
     "q9": "Can hypnosis help me come off antidepressants?",
-    "a9": "Tapering is led only by your psychiatrist; I do not change prescriptions. Hypnotherapy works with the cause of depression and supports you through the taper.",
+    "a9": "Tapering is led only by your psychiatrist; I do not change prescriptions. I work with what stands behind the depressive state and give extra support through the taper.",
     "q10": "Does hypnosis help with anxiety and panic attacks?",
     "a10": "Yes. A 2019 meta-analysis: the average participant receiving hypnosis showed less anxiety than 79% of controls. Usually 6–8 sessions.",
     "q11": "Can insomnia be treated with hypnosis?",
@@ -106,8 +106,8 @@
     "all": "All articles"
   },
   "meta": {
-    "title": "Online Hypnotherapist — Mykhailo Kolomoitsev | Hypnotherapy",
-    "description": "Hypnotherapy online and in person: anxiety, fears, procrastination, addictive habits, psychosomatic symptoms. Free 30-minute consultation. 11 video reviews."
+    "title": "Deep Subconscious Work — Mykhailo Kolomoitsev",
+    "description": "Anxiety, fears, procrastination, addictive habits: deep work with the subconscious under hypnosis, online or in person. Free 30 minutes. 11 video reviews."
   },
   "how": {
     "label": "How it works",
@@ -117,7 +117,8 @@
     "step2Title": "30 minutes, free",
     "step2Text": "We go through your situation, you ask questions, and we see whether the method suits you. No commitment.",
     "step3Title": "Sessions online or in person",
-    "step3Text": "Online you only need a quiet place and headphones. It is usually 6–8 sessions."
+    "step3Text": "Online you only need a quiet place and headphones. It is usually 6–8 sessions.",
+    "method": "I work with you under hypnosis. It is not sleep and there is no pendulum: you hear everything and can stop at any moment."
   },
   "terms": {
     "title": "Price and terms",

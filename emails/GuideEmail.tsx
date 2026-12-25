@@ -166,7 +166,7 @@ export default function GuideEmail({ userEmail }: GuideEmailProps) {
           <Section style={footer}>
             <Text style={footerText}>
               С уважением,{'\n'}
-              Михаил — Профессиональная гипнотерапия
+              Михаил — Глубинная работа с подсознанием
             </Text>
           </Section>
 
