@@ -47,7 +47,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Панічні атаки та генералізована тривога зазвичай потребують 3–5 сесій. Конкретна фобія — 1–3. Перший відчутний результат — зниження інтенсивності та частоти нападів — більшість помічає після 1–2 зустрічей.'],
+        paragraphs: ['Панічні атаки та генералізована тривога зазвичай потребують 6–8 сесій. Перший відчутний результат — зниження інтенсивності та частоти нападів — більшість помічає після 1–2 зустрічей.'],
         callout: 'Якщо тривога супроводжується депресією, думками про самопошкодження або триває без перерв багато місяців — спочатку консультація психіатра. Гіпнотерапія може йти паралельно з лікуванням.',
       },
     ],
@@ -96,7 +96,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сеансов нужно',
-        paragraphs: ['Панические атаки и генерализованная тревога обычно требуют 3–5 сессий. Конкретная фобия — 1–3. Первый ощутимый результат — снижение интенсивности и частоты приступов — большинство замечает после 1–2 встреч.'],
+        paragraphs: ['Панические атаки и генерализованная тревога обычно требуют 6–8 сессий. Первый ощутимый результат — снижение интенсивности и частоты приступов — большинство замечает после 1–2 встреч.'],
         callout: 'Если тревога сопровождается депрессией, мыслями о самоповреждении или длится без перерывов много месяцев — сначала консультация психиатра. Гипнотерапия может идти параллельно с лечением.',
       },
     ],
@@ -145,7 +145,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['Panic attacks and generalized anxiety usually take 3–5 sessions. A specific phobia, 1–3. The first tangible result, fewer and milder attacks, is noticed by most people after 1–2 meetings.'],
+        paragraphs: ['Panic attacks and generalized anxiety usually take 6–8 sessions. The first tangible result, fewer and milder attacks, is noticed by most people after 1–2 meetings.'],
         callout: 'If anxiety comes with depression, thoughts of self-harm or has persisted without a break for many months, see a psychiatrist first. Hypnotherapy can run alongside treatment.',
       },
     ],

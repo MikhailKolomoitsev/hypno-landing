@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, CheckList, Steps } from '../components/blocks';
 
 const SLUG = 'rehresyvnyy-hipnoz';
 
@@ -28,7 +29,7 @@ const content = {
     remember1: 'Ні. Часто клієнти самі не знають, що лежить в основі їхньої проблеми. Це і є мета регресії — знайти те, що підсвідомість приховує від свідомого розуму.',
     remember2: 'Якщо подія «відкрилась» — це не означає, що вам доведеться її «переживати» знову в усій силі. Терапевт контролює рівень емоційного залучення і підтримує безпечний простір.',
     countTitle: 'Скільки потрібно сесій?',
-    count: 'Регресивний гіпноз — це не курс, а окрема техніка. Зазвичай 1–3 сесії для роботи з конкретним запитом. Кожна сесія завершена сама по собі.',
+    count: 'Регресивний гіпноз — це не курс, а окрема техніка. Зазвичай 6–8 сесій для роботи з конкретним запитом. Кожна сесія завершена сама по собі.',
     ctaTitle: 'Хочете спробувати регресивний гіпноз?', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно розберу вашу ситуацію',
   },
   ru: {
@@ -53,7 +54,7 @@ const content = {
     remember1: 'Нет. Часто клиенты сами не знают, что лежит в основе их проблемы. Это и есть цель регрессии — найти то, что подсознание скрывает от сознательного ума.',
     remember2: 'Если событие «открылось» — это не значит, что вам придётся «переживать» его снова во всей силе. Терапевт контролирует уровень эмоциональной вовлечённости и поддерживает безопасное пространство.',
     countTitle: 'Сколько нужно сессий?',
-    count: 'Регрессивный гипноз — это не курс, а отдельная техника. Обычно 1–3 сессии для работы с конкретным запросом. Каждая сессия завершена сама по себе.',
+    count: 'Регрессивный гипноз — это не курс, а отдельная техника. Обычно 6–8 сессий для работы с конкретным запросом. Каждая сессия завершена сама по себе.',
     ctaTitle: 'Хотите попробовать регрессивный гипноз?', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно разберу вашу ситуацию',
   },
   en: {
@@ -78,7 +79,7 @@ const content = {
     remember1: 'No. Clients often do not know themselves what lies at the root of their problem. That is the point of regression: to find what the subconscious hides from the conscious mind.',
     remember2: 'If an event "opens up", it does not mean you will have to relive it at full intensity. The therapist controls the level of emotional involvement and maintains a safe space.',
     countTitle: 'How many sessions are needed',
-    count: 'Regression hypnosis is not a course but a standalone technique. Usually 1–3 sessions for a specific request. Each session is complete in itself.',
+    count: 'Regression hypnosis is not a course but a standalone technique. Usually 6–8 sessions for a specific request. Each session is complete in itself.',
     ctaTitle: 'Want to try regression hypnosis?', ctaBefore: 'Message me the code word', ctaAfter: 'and I will look at your situation for free',
   },
 } satisfies Record<Locale, unknown>;
@@ -103,50 +104,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.rememberTitle, a: `${t.remember1} ${t.remember2}` }, { q: t.countTitle, a: t.count }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whatTitle}</h2>
-          <p>{t.what1}</p>
-          <p className="mt-4">{t.what2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.helpTitle}</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {t.help.map((item) => (
-              <div key={item} className="flex items-start gap-2 text-sm text-gray-400 p-3 rounded-xl border border-white/8 bg-white/3">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0 mt-1.5" />{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.howTitle}</h2>
-          <div className="space-y-4">
-            {t.steps.map((item, i) => (
-              <div key={item.title} className="flex gap-4 p-4 rounded-xl border border-white/8 bg-white/3">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-sm">{i + 1}</span>
-                <div>
-                  <div className="text-white font-medium mb-1">{item.title}</div>
-                  <div className="text-gray-500 text-sm">{item.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.rememberTitle}</h2>
-          <p>{t.remember1}</p>
-          <p className="mt-4">{t.remember2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count}</p>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whatTitle}><p>{t.what1}</p><p className="mt-4">{t.what2}</p></Block>
+        <Block title={t.helpTitle}><CheckList columns items={t.help} /></Block>
+        <Block title={t.howTitle}><Steps items={t.steps} /></Block>
+        <Block title={t.rememberTitle}><p>{t.remember1}</p><p className="mt-4">{t.remember2}</p></Block>
+        <Block title={t.countTitle}><p>{t.count}</p></Block>
+      </div>
     </ServiceShell>
   );
 }

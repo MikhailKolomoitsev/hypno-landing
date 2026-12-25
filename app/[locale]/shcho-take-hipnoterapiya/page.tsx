@@ -45,7 +45,7 @@ const content: Record<Locale, ArticleContent> = {
           { slug: 'hipnoz-vid-boliu', label: 'Хронічний біль', text: 'Мігрень, спина, СПК, фіброміалгія' },
           { slug: 'hipnoz-psykhosomatyka', label: 'Психосоматика', text: 'Коли тіло говорить замість вас' },
           { slug: 'hipnoz-vid-bezsonnya', label: 'Безсоння', text: 'Повернення сну без снодійних' },
-          { slug: 'hipnoz-kynuty-palyty', label: 'Куріння', text: '1–3 сесії' },
+          { slug: 'hipnoz-kynuty-palyty', label: 'Куріння', text: '6–8 сесій' },
           { slug: 'hipnoz-dlya-schudnennya', label: 'Харчова поведінка', text: 'Емоційне переїдання, тяга до солодкого' },
           { slug: 'rehresyvnyy-hipnoz', label: 'Регресивний гіпноз', text: 'Пошук кореня проблеми в минулому' },
           { slug: 'rozkryttya-tvorchoho-potentsialu', label: 'Творчий потенціал', text: 'Страх оцінки, синдром самозванця' },
@@ -73,13 +73,13 @@ const content: Record<Locale, ArticleContent> = {
           { title: 'Робота', text: 'Залежно від запиту: пошук кореня проблеми, зміна реакцій, робота з образами й переконаннями, навчання самогіпнозу.' },
           { title: 'Вихід і обговорення', text: 'М\'який вихід, обговорення досвіду, рекомендації до наступної зустрічі.' },
         ],
-        paragraphs: ['Сесія триває 60–90 хвилин і проходить онлайн через Zoom. Для більшості запитів потрібно від 1 до 6 зустрічей.'],
+        paragraphs: ['Сесія триває 60–90 хвилин і проходить онлайн через Zoom. Для більшості запитів потрібно від 6 до 8 зустрічей.'],
       },
       {
         heading: 'Чи всіх можна загіпнотизувати?',
         paragraphs: [
           'Здатність входити в транс (гіпнабельність) у людей різна, але приблизно 80–85% входять у транс достатньої глибини для терапевтичної роботи. Високий інтелект і скептицизм не заважають — заважає лише небажання.',
-          'Гіпноз не працює проти волі. Якщо ви прийшли «перевірити, чи це спрацює», а не змінитися — результат буде слабшим. Якщо є реальна мета — майже завжди виходить.',
+          'Гіпноз не працює проти волі. Якщо ви прийшли «перевірити, чи це спрацює», а не змінитися — результат буде слабшим. Реальна мета помітно допомагає в роботі.',
         ],
       },
       {
@@ -134,7 +134,7 @@ const content: Record<Locale, ArticleContent> = {
           { slug: 'hipnoz-vid-boliu', label: 'Хроническая боль', text: 'Мигрень, спина, СРК, фибромиалгия' },
           { slug: 'hipnoz-psykhosomatyka', label: 'Психосоматика', text: 'Когда тело говорит вместо вас' },
           { slug: 'hipnoz-vid-bezsonnya', label: 'Бессонница', text: 'Возвращение сна без снотворных' },
-          { slug: 'hipnoz-kynuty-palyty', label: 'Курение', text: '1–3 сессии' },
+          { slug: 'hipnoz-kynuty-palyty', label: 'Курение', text: '6–8 сессий' },
           { slug: 'hipnoz-dlya-schudnennya', label: 'Пищевое поведение', text: 'Эмоциональное переедание, тяга к сладкому' },
           { slug: 'rehresyvnyy-hipnoz', label: 'Регрессивный гипноз', text: 'Поиск корня проблемы в прошлом' },
           { slug: 'rozkryttya-tvorchoho-potentsialu', label: 'Творческий потенциал', text: 'Страх оценки, синдром самозванца' },
@@ -162,13 +162,13 @@ const content: Record<Locale, ArticleContent> = {
           { title: 'Работа', text: 'В зависимости от запроса: поиск корня проблемы, изменение реакций, работа с образами и убеждениями, обучение самогипнозу.' },
           { title: 'Выход и обсуждение', text: 'Мягкий выход, обсуждение опыта, рекомендации до следующей встречи.' },
         ],
-        paragraphs: ['Сессия длится 60–90 минут и проходит онлайн через Zoom. Для большинства запросов нужно от 1 до 6 встреч.'],
+        paragraphs: ['Сессия длится 60–90 минут и проходит онлайн через Zoom. Для большинства запросов нужно от 6 до 8 встреч.'],
       },
       {
         heading: 'Всех ли можно загипнотизировать?',
         paragraphs: [
           'Способность входить в транс (гипнабельность) у людей разная, но примерно 80–85% входят в транс достаточной глубины для терапевтической работы. Высокий интеллект и скептицизм не мешают — мешает только нежелание.',
-          'Гипноз не работает против воли. Если вы пришли «проверить, сработает ли», а не измениться — результат будет слабее. Если есть реальная цель — почти всегда получается.',
+          'Гипноз не работает против воли. Если вы пришли «проверить, сработает ли», а не измениться — результат будет слабее. Реальная цель заметно помогает в работе.',
         ],
       },
       {
@@ -223,7 +223,7 @@ const content: Record<Locale, ArticleContent> = {
           { slug: 'hipnoz-vid-boliu', label: 'Chronic pain', text: 'Migraine, back pain, IBS, fibromyalgia' },
           { slug: 'hipnoz-psykhosomatyka', label: 'Psychosomatic symptoms', text: 'When the body speaks for you' },
           { slug: 'hipnoz-vid-bezsonnya', label: 'Insomnia', text: 'Restoring sleep without pills' },
-          { slug: 'hipnoz-kynuty-palyty', label: 'Smoking', text: '1–3 sessions' },
+          { slug: 'hipnoz-kynuty-palyty', label: 'Smoking', text: '6–8 sessions' },
           { slug: 'hipnoz-dlya-schudnennya', label: 'Eating behavior', text: 'Emotional eating, sugar cravings' },
           { slug: 'rehresyvnyy-hipnoz', label: 'Regression hypnosis', text: 'Finding the root of the problem in the past' },
           { slug: 'rozkryttya-tvorchoho-potentsialu', label: 'Creative potential', text: 'Fear of judgment, impostor syndrome' },
@@ -251,13 +251,13 @@ const content: Record<Locale, ArticleContent> = {
           { title: 'The work', text: 'Depending on the request: finding the root of the problem, changing responses, working with imagery and beliefs, learning self-hypnosis.' },
           { title: 'Emergence and discussion', text: 'A gentle return, discussing the experience, recommendations until the next meeting.' },
         ],
-        paragraphs: ['A session lasts 60–90 minutes and takes place online over Zoom. Most requests need 1 to 6 meetings.'],
+        paragraphs: ['A session lasts 60–90 minutes and takes place online over Zoom. Most requests need 6 to 8 meetings.'],
       },
       {
         heading: 'Can everyone be hypnotized?',
         paragraphs: [
           'The ability to enter trance (hypnotizability) varies, but roughly 80–85% of people reach a depth sufficient for therapeutic work. High intelligence and skepticism do not get in the way; only unwillingness does.',
-          'Hypnosis does not work against your will. If you came to "see if it works" rather than to change, the result will be weaker. If there is a real goal, it almost always works.',
+          'Hypnosis does not work against your will. If you came to "see if it works" rather than to change, the result will be weaker. A real goal of your own helps the work a lot.',
         ],
       },
       {

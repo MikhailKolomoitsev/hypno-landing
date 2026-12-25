@@ -19,7 +19,7 @@ const content: Record<Locale, ArticleContent> = {
     metaDescription: 'Як злізти з антидепресантів без зриву: чому відміну веде психіатр, що таке синдром відміни і як гіпнотерапія підтримує на цьому шляху. Без обіцянок і міфів.',
     breadcrumb: 'Як відмовитися від антидепресантів',
     titleLine1: 'Як відмовитися від антидепресантів',
-    titleLine2: 'безпечно і без повернення стану',
+    titleLine2: 'безпечно і під наглядом лікаря',
     lead: 'Запит «як злізти з антидепресантів» — один із найчастіших, із якими до мене приходять. І перше, що я кажу: цей шлях ви проходите разом із лікарем, який їх призначив. Моя роль інша — зробити так, щоб після відміни стан не повернувся.',
     sections: [
       {
@@ -58,7 +58,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'Як виглядає оптимальний сценарій',
         bullets: [
-          'Ви приймаєте препарат і паралельно починаєте гіпнотерапію (4–6 сесій).',
+          'Ви приймаєте препарат і паралельно починаєте гіпнотерапію (6–8 сесій).',
           'Стан стабілізується: сон, енергія, реакції на стрес змінюються без залежності від дози.',
           'Ви обговорюєте з психіатром готовність до зниження і отримуєте схему.',
           'У період зниження — 1–2 підтримувальні сесії та техніки самогіпнозу щодня.',
@@ -67,7 +67,7 @@ const content: Record<Locale, ArticleContent> = {
       },
     ],
     faq: [
-      { q: 'Чи можна відмовитися від антидепресантів за допомогою гіпнозу?', a: 'Ні — гіпноз не відміняє препарати, це робить лікар. Гіпнотерапія працює з причиною депресії та допомагає пройти період зниження без повернення стану.' },
+      { q: 'Чи можна відмовитися від антидепресантів за допомогою гіпнозу?', a: 'Ні — гіпноз не відміняє препарати, це робить лікар. Гіпнотерапія працює з причиною депресії та допомагає пройти період зниження з додатковою підтримкою.' },
       { q: 'Чи варто починати гіпнотерапію, поки я ще приймаю антидепресанти?', a: 'Так, це найкращий час. Препарат стабілізує стан, а ми встигаємо змінити реакції, які привели до депресії, до початку зниження.' },
       { q: 'Чи заважають антидепресанти входженню в транс?', a: 'Ні. Більшість людей на антидепресантах входять у транс без проблем. Іноді трохи повільніше — це враховується.' },
       { q: 'Що робити, якщо під час зниження стан погіршився?', a: 'Повідомити лікаря — він вирішує, чи це відміна, чи рецидив, і чи коригувати схему. Гіпнотерапія підтримує, але рішення щодо препарату — за психіатром.' },
@@ -82,7 +82,7 @@ const content: Record<Locale, ArticleContent> = {
     metaDescription: 'Как слезть с антидепрессантов без срыва: почему отмену ведёт психиатр, что такое синдром отмены и как гипнотерапия поддерживает на этом пути. Без обещаний и мифов.',
     breadcrumb: 'Как отказаться от антидепрессантов',
     titleLine1: 'Как отказаться от антидепрессантов',
-    titleLine2: 'безопасно и без возврата состояния',
+    titleLine2: 'безопасно и под наблюдением врача',
     lead: 'Запрос «как слезть с антидепрессантов» — один из самых частых, с которыми ко мне приходят. И первое, что я говорю: этот путь вы проходите вместе с врачом, который их назначил. Моя роль другая — сделать так, чтобы после отмены состояние не вернулось.',
     sections: [
       {
@@ -121,7 +121,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'Как выглядит оптимальный сценарий',
         bullets: [
-          'Вы принимаете препарат и параллельно начинаете гипнотерапию (4–6 сессий).',
+          'Вы принимаете препарат и параллельно начинаете гипнотерапию (6–8 сессий).',
           'Состояние стабилизируется: сон, энергия, реакции на стресс меняются без зависимости от дозы.',
           'Вы обсуждаете с психиатром готовность к снижению и получаете схему.',
           'В период снижения — 1–2 поддерживающие сессии и техники самогипноза ежедневно.',
@@ -130,7 +130,7 @@ const content: Record<Locale, ArticleContent> = {
       },
     ],
     faq: [
-      { q: 'Можно ли отказаться от антидепрессантов с помощью гипноза?', a: 'Нет — гипноз не отменяет препараты, это делает врач. Гипнотерапия работает с причиной депрессии и помогает пройти период снижения без возврата состояния.' },
+      { q: 'Можно ли отказаться от антидепрессантов с помощью гипноза?', a: 'Нет — гипноз не отменяет препараты, это делает врач. Гипнотерапия работает с причиной депрессии и помогает пройти период снижения с дополнительной поддержкой.' },
       { q: 'Стоит ли начинать гипнотерапию, пока я ещё принимаю антидепрессанты?', a: 'Да, это лучшее время. Препарат стабилизирует состояние, а мы успеваем изменить реакции, которые привели к депрессии, до начала снижения.' },
       { q: 'Мешают ли антидепрессанты входу в транс?', a: 'Нет. Большинство людей на антидепрессантах входят в транс без проблем. Иногда чуть медленнее — это учитывается.' },
       { q: 'Что делать, если во время снижения состояние ухудшилось?', a: 'Сообщить врачу — он решает, отмена это или рецидив, и корректировать ли схему. Гипнотерапия поддерживает, но решение по препарату — за психиатром.' },
@@ -142,10 +142,10 @@ const content: Record<Locale, ArticleContent> = {
   },
   en: {
     metaTitle: 'How to Come Off Antidepressants Safely: The Role of Hypnotherapy | kolomoitsev.com',
-    metaDescription: 'How to stop antidepressants without relapse: why tapering is led by your psychiatrist, what withdrawal syndrome is and how hypnotherapy supports you. No promises, no myths.',
+    metaDescription: 'How to stop antidepressants safely: why tapering is led by your psychiatrist, what withdrawal syndrome is and how hypnotherapy supports you. No promises, no myths.',
     breadcrumb: 'Coming off antidepressants',
     titleLine1: 'How to Come Off Antidepressants',
-    titleLine2: 'safely and without relapse',
+    titleLine2: 'safely, under medical supervision',
     lead: '"How do I get off antidepressants" is one of the most common requests I receive. And the first thing I say is: you walk this path together with the doctor who prescribed them. My role is different: to make sure the state does not come back once the medication is gone.',
     sections: [
       {
@@ -184,7 +184,7 @@ const content: Record<Locale, ArticleContent> = {
       {
         heading: 'What the optimal scenario looks like',
         bullets: [
-          'You continue your medication and start hypnotherapy in parallel (4–6 sessions).',
+          'You continue your medication and start hypnotherapy in parallel (6–8 sessions).',
           'Your state stabilizes: sleep, energy and stress responses change independently of the dose.',
           'You discuss readiness to taper with your psychiatrist and receive a schedule.',
           'During the taper: 1–2 supportive sessions and daily self-hypnosis techniques.',
@@ -193,7 +193,7 @@ const content: Record<Locale, ArticleContent> = {
       },
     ],
     faq: [
-      { q: 'Can I stop antidepressants with the help of hypnosis?', a: 'No. Hypnosis does not stop medication; your doctor does. Hypnotherapy works with the cause of depression and helps you get through the taper without the state returning.' },
+      { q: 'Can I stop antidepressants with the help of hypnosis?', a: 'No. Hypnosis does not stop medication; your doctor does. Hypnotherapy works with the cause of depression and supports you through the taper.' },
       { q: 'Should I start hypnotherapy while still taking antidepressants?', a: 'Yes, this is the best time. The medication stabilizes you, and we have time to change the responses that led to depression before tapering begins.' },
       { q: 'Do antidepressants interfere with entering trance?', a: 'No. Most people on antidepressants enter trance without difficulty. Occasionally a little more slowly, which we account for.' },
       { q: 'What if my state worsens during tapering?', a: 'Tell your doctor; they decide whether it is withdrawal or relapse and whether to adjust the schedule. Hypnotherapy supports you, but medication decisions belong to the psychiatrist.' },

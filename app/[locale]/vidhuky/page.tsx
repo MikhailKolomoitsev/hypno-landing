@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
 import { testimonialsFor } from '../../../lib/testimonials';
+import { Stats } from '../components/blocks';
+import VideoReviews from '../components/VideoReviews';
 
 const SLUG = 'vidhuky';
 
@@ -13,7 +15,7 @@ const content = {
     metaDescription: 'Реальні відеовідгуки клієнтів гіпнотерапевта Михайла Коломийцева. Результати після гіпнозу: страхи, тривога, куріння, прокрастинація.',
     breadcrumb: 'Відгуки', kicker: 'Реальні результати', h1: 'Що кажуть клієнти',
     lead: '11 відео-відгуків від реальних людей — без монтажу і сценарію',
-    stats: [{ value: '100+', label: 'клієнтів' }, { value: '12', label: 'країн' }, { value: '100%', label: 'гарантія' }],
+    stats: [{ value: '100+', label: 'клієнтів' }, { value: '12', label: 'країн' }, { value: '30', label: 'хв безкоштовно' }],
     review: 'Відгук', client: 'Відгук клієнта', reviewBody: 'Відео-відгук про результати гіпнотерапії', business: 'Гіпнотерапія Михайла Коломийцева',
     ctaTitle: 'Хочете такий самий результат?', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно проконсультую вас',
     note: 'Certified Master Hypnotherapist · Михайло Коломийцев · kolomoitsev.com',
@@ -23,7 +25,7 @@ const content = {
     metaDescription: 'Реальные видеоотзывы клиентов гипнотерапевта Михаила Коломойцева. Результаты после гипноза: страхи, тревога, курение, прокрастинация.',
     breadcrumb: 'Отзывы', kicker: 'Реальные результаты', h1: 'Что говорят клиенты',
     lead: '11 видеоотзывов от реальных людей — без монтажа и сценария',
-    stats: [{ value: '100+', label: 'клиентов' }, { value: '12', label: 'стран' }, { value: '100%', label: 'гарантия' }],
+    stats: [{ value: '100+', label: 'клиентов' }, { value: '12', label: 'стран' }, { value: '30', label: 'мин бесплатно' }],
     review: 'Отзыв', client: 'Отзыв клиента', reviewBody: 'Видеоотзыв о результатах гипнотерапии', business: 'Гипнотерапия Михаила Коломойцева',
     ctaTitle: 'Хотите такой же результат?', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно проконсультирую вас',
     note: 'Certified Master Hypnotherapist · Михаил Коломойцев · kolomoitsev.com',
@@ -33,7 +35,7 @@ const content = {
     metaDescription: 'Real video testimonials from clients of hypnotherapist Mykhailo Kolomoitsev. Results after hypnosis: fears, anxiety, smoking, procrastination.',
     breadcrumb: 'Reviews', kicker: 'Real results', h1: 'What clients say',
     lead: '11 video testimonials from real people, unedited and unscripted',
-    stats: [{ value: '100+', label: 'clients' }, { value: '12', label: 'countries' }, { value: '100%', label: 'guarantee' }],
+    stats: [{ value: '100+', label: 'clients' }, { value: '12', label: 'countries' }, { value: '30', label: 'min free' }],
     review: 'Review', client: 'Client review', reviewBody: 'Video testimonial about hypnotherapy results', business: 'Hypnotherapy by Mykhailo Kolomoitsev',
     ctaTitle: 'Want the same result?', ctaBefore: 'Message me the code word', ctaAfter: 'and I will give you a free consultation',
     note: 'Certified Master Hypnotherapist · Mykhailo Kolomoitsev · kolomoitsev.com',
@@ -58,41 +60,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <ServiceShell
       locale={locale} slug={SLUG} breadcrumb={t.breadcrumb} serviceDescription={t.metaDescription} wide
-      hero={
-        <div className="text-center mb-12">
-          <span className="text-xs font-semibold tracking-widest text-green-400 uppercase">{t.kicker}</span>
-          <h1 className="text-4xl sm:text-5xl font-bold mt-3 mb-4" style={{ letterSpacing: '-0.03em' }}>{t.h1}</h1>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">{t.lead}</p>
-        </div>
-      }
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button, note: t.note }}
+      hero={<div className="mb-10 text-center"><p className="text-xs font-semibold uppercase tracking-widest text-accent">{t.kicker}</p><h1 className="rise-solid mt-3 mb-4 text-3xl font-extrabold sm:text-5xl">{t.h1}</h1><p className="mx-auto max-w-xl text-lg text-(--neu-text-muted)">{t.lead}</p></div>}
     >
-      <div className="grid grid-cols-3 gap-4 mb-14">
-        {t.stats.map((s) => (
-          <div key={s.label} className="text-center p-4 rounded-2xl border border-white/8 bg-white/3">
-            <div className="text-2xl font-bold text-green-400 mb-1">{s.value}</div>
-            <div className="text-xs text-gray-500">{s.label}</div>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {videos.map((v) => (
-          <div key={v.youtubeId} className="rounded-2xl overflow-hidden border border-white/8 bg-white/3">
-            <div className="aspect-video">
-              <iframe
-                src={`https://www.youtube.com/embed/${v.youtubeId}`}
-                title={v.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                className="w-full h-full"
-              />
-            </div>
-            <div className="px-3 py-2 text-xs text-gray-500">{v.title}</div>
-          </div>
-        ))}
-      </div>
+      <Stats items={t.stats} />
+      <VideoReviews videos={videos} priority />
     </ServiceShell>
   );
 }

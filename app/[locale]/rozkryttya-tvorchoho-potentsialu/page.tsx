@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, Cards, CheckList } from '../components/blocks';
 
 const SLUG = 'rozkryttya-tvorchoho-potentsialu';
 const ICONS = ['🔓', '🎯', '⚡', '🌱'];
@@ -36,7 +37,7 @@ const content = {
     afterTitle: 'Що змінюється після роботи?',
     after: ['Зникає або різко знижується страх показати свою роботу і бути поміченим', 'Легше говорити про себе, свої цінності і досягнення — без сорому', 'Дії стають природними замість болісних', 'З\'являється відчуття «це моє місце» — замість «хто я такий»', 'Творчість перестає бути заблокованою і відновлюється потік'],
     countTitle: 'Скільки сеансів потрібно?',
-    count: 'Зазвичай 2–4 сесії: перша — робота з ключовим блоком (страх оцінки або «я недостатньо»), наступні — поглиблення та закріплення нової ідентичності. Багато клієнтів відчувають зсув вже після першої зустрічі.',
+    count: 'Зазвичай 6–8 сесій: перша — робота з ключовим блоком (страх оцінки або «я недостатньо»), наступні — поглиблення та закріплення нової ідентичності. Багато клієнтів відчувають зсув вже після першої зустрічі.',
     ctaTitle: 'Готові проявити себе?', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно розберу вашу ситуацію на 30-хвилинній консультації',
     note: 'Certified Master Hypnotherapist · Михайло Коломийцев · kolomoitsev.com',
   },
@@ -69,7 +70,7 @@ const content = {
     afterTitle: 'Что меняется после работы?',
     after: ['Исчезает или резко снижается страх показать свою работу и быть замеченным', 'Легче говорить о себе, своих ценностях и достижениях — без стыда', 'Действия становятся естественными вместо мучительных', 'Появляется ощущение «это моё место» — вместо «кто я такой»', 'Творчество перестаёт быть заблокированным и восстанавливается поток'],
     countTitle: 'Сколько сеансов нужно?',
-    count: 'Обычно 2–4 сессии: первая — работа с ключевым блоком (страх оценки или «я недостаточно»), следующие — углубление и закрепление новой идентичности. Многие клиенты чувствуют сдвиг уже после первой встречи.',
+    count: 'Обычно 6–8 сессий: первая — работа с ключевым блоком (страх оценки или «я недостаточно»), следующие — углубление и закрепление новой идентичности. Многие клиенты чувствуют сдвиг уже после первой встречи.',
     ctaTitle: 'Готовы проявить себя?', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно разберу вашу ситуацию на 30-минутной консультации',
     note: 'Certified Master Hypnotherapist · Михаил Коломойцев · kolomoitsev.com',
   },
@@ -102,7 +103,7 @@ const content = {
     afterTitle: 'What changes after the work',
     after: ['The fear of showing your work and being noticed disappears or drops sharply', 'It is easier to talk about yourself, your values and achievements without shame', 'Action becomes natural instead of painful', 'A sense of "this is my place" replaces "who am I to..."', 'Creativity is no longer blocked and the flow returns'],
     countTitle: 'How many sessions are needed',
-    count: 'Usually 2–4 sessions: the first works on the key block (fear of judgment or "I am not enough"), the next ones deepen and anchor the new identity. Many clients feel a shift after the very first meeting.',
+    count: 'Usually 6–8 sessions: the first works on the key block (fear of judgment or "I am not enough"), the next ones deepen and anchor the new identity. Many clients feel a shift after the very first meeting.',
     ctaTitle: 'Ready to show up as yourself?', ctaBefore: 'Message me the code word', ctaAfter: 'and I will look at your situation in a free 30-minute consultation',
     note: 'Certified Master Hypnotherapist · Mykhailo Kolomoitsev · kolomoitsev.com',
   },
@@ -128,66 +129,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.countTitle, a: t.count }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button, note: t.note }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whatTitle}</h2>
-          <p>{t.what1}</p>
-          <p className="mt-4">{t.what2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.blocksTitle}</h2>
-          <div className="space-y-3">
-            {t.blocks.map((item) => (
-              <div key={item.title} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-white font-medium text-sm mb-1.5">{item.title}</div>
-                <div className="text-gray-500 text-sm">{item.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.howTitle}</h2>
-          <p>{t.how}</p>
-          <div className="mt-6 grid sm:grid-cols-2 gap-3">
-            {t.cards.map((card, i) => (
-              <div key={card.title} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-2xl mb-2">{ICONS[i]}</div>
-                <div className="text-white font-medium text-sm mb-1">{card.title}</div>
-                <div className="text-gray-500 text-sm">{card.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whoTitle}</h2>
-          <div className="space-y-2">
-            {t.who.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-sm text-gray-400 py-1.5">
-                <span className="text-green-400 mt-0.5 flex-shrink-0">✓</span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.afterTitle}</h2>
-          <div className="p-6 rounded-2xl border border-green-500/15 bg-green-500/5 space-y-3">
-            {t.after.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-sm text-gray-300">
-                <span className="text-green-400 mt-0.5 flex-shrink-0">→</span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count}</p>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whatTitle}><p>{t.what1}</p><p className="mt-4">{t.what2}</p></Block>
+        <Block title={t.blocksTitle}><Cards columns={1} items={t.blocks} /></Block>
+        <Block title={t.howTitle}><p className="mb-6">{t.how}</p><Cards items={t.cards.map((c, i) => ({ ...c, icon: ICONS[i] }))} /></Block>
+        <Block title={t.whoTitle}><CheckList items={t.who} /></Block>
+        <Block title={t.afterTitle}><CheckList tone="next" items={t.after} /></Block>
+        <Block title={t.countTitle}><p>{t.count}</p></Block>
+      </div>
     </ServiceShell>
   );
 }

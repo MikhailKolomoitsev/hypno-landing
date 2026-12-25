@@ -15,11 +15,11 @@ const references: Reference[] = [
 
 const content: Record<Locale, ArticleContent> = {
   uk: {
-    metaTitle: 'Гіпноз від фобій і страхів: як прибрати страх за 1–3 сесії | kolomoitsev.com',
+    metaTitle: 'Гіпноз від фобій і страхів: як прибрати страх за 6–8 сесій | kolomoitsev.com',
     metaDescription: 'Гіпнотерапія при фобіях: страх польотів, висоти, павуків, собак, уколів, замкнених просторів. Чому логіка не допомагає, що показують дослідження, як проходить робота.',
     breadcrumb: 'Гіпноз від фобій',
     titleLine1: 'Гіпноз від фобій і страхів:',
-    titleLine2: 'як прибрати страх за 1–3 сесії',
+    titleLine2: 'як прибрати страх за 6–8 сесій',
     lead: 'Ви знаєте, що літак — найбезпечніший транспорт. Що павук у кутку не небезпечний. Що ліфт не застрягне. Знання не допомагає: тіло реагує раніше, ніж ви встигаєте подумати. Фобія — один із найвдячніших запитів для гіпнотерапії, бо живе саме там, куди гіпноз має прямий доступ.',
     sections: [
       {
@@ -62,7 +62,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Скільки сеансів потрібно',
-        paragraphs: ['Проста специфічна фобія (павуки, висота, уколи) — зазвичай 1–2 сесії. Аерофобія та клаустрофобія — 2–3, бо часто містять кілька шарів: страх замкненого простору + страх втрати контролю + страх паніки. Соціальні страхи — 2–4. Результат перевіряється не на словах, а в реальній ситуації: наступному польоті, візиті до стоматолога, виступі.'],
+        paragraphs: ['Зазвичай це 6–8 сесій. Аерофобія, клаустрофобія та соціальні страхи часто містять кілька шарів: страх замкненого простору, страх втрати контролю, страх паніки. Результат перевіряється не на словах, а в реальній ситуації: наступному польоті, візиті до стоматолога, виступі.'],
         callout: 'Якщо страх супроводжується панічними атаками поза фобічною ситуацією, безсонням або пригніченим настроєм — це може бути тривожний розлад, а не ізольована фобія. Тоді робота триваліша і може потребувати паралельної консультації психіатра.',
       },
     ],
@@ -78,11 +78,11 @@ const content: Record<Locale, ArticleContent> = {
     cta: { title: 'Хочете перестати боятися?', text: 'Напишіть кодове слово «Перезапуск» і назвіть свій страх — я скажу, скільки сесій знадобиться', button: 'Написати «Перезапуск»' },
   },
   ru: {
-    metaTitle: 'Гипноз от фобий и страхов: как убрать страх за 1–3 сессии | kolomoitsev.com',
+    metaTitle: 'Гипноз от фобий и страхов: как убрать страх за 6–8 сессий | kolomoitsev.com',
     metaDescription: 'Гипнотерапия при фобиях: страх полётов, высоты, пауков, собак, уколов, замкнутых пространств. Почему логика не помогает, что показывают исследования, как проходит работа.',
     breadcrumb: 'Гипноз от фобий',
     titleLine1: 'Гипноз от фобий и страхов:',
-    titleLine2: 'как убрать страх за 1–3 сессии',
+    titleLine2: 'как убрать страх за 6–8 сессий',
     lead: 'Вы знаете, что самолёт — самый безопасный транспорт. Что паук в углу не опасен. Что лифт не застрянет. Знание не помогает: тело реагирует раньше, чем вы успеваете подумать. Фобия — один из самых благодарных запросов для гипнотерапии, потому что живёт именно там, куда у гипноза есть прямой доступ.',
     sections: [
       {
@@ -125,7 +125,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'Сколько сеансов нужно',
-        paragraphs: ['Простая специфическая фобия (пауки, высота, уколы) — обычно 1–2 сессии. Аэрофобия и клаустрофобия — 2–3, потому что часто содержат несколько слоёв: страх замкнутого пространства + страх потери контроля + страх паники. Социальные страхи — 2–4. Результат проверяется не на словах, а в реальной ситуации: следующем полёте, визите к стоматологу, выступлении.'],
+        paragraphs: ['Обычно это 6–8 сессий. Аэрофобия, клаустрофобия и социальные страхи часто содержат несколько слоёв: страх замкнутого пространства, страх потери контроля, страх паники. Результат проверяется не на словах, а в реальной ситуации: следующем полёте, визите к стоматологу, выступлении.'],
         callout: 'Если страх сопровождается паническими атаками вне фобической ситуации, бессонницей или подавленным настроением — это может быть тревожное расстройство, а не изолированная фобия. Тогда работа длительнее и может требовать параллельной консультации психиатра.',
       },
     ],
@@ -141,11 +141,11 @@ const content: Record<Locale, ArticleContent> = {
     cta: { title: 'Хотите перестать бояться?', text: 'Напишите кодовое слово «Перезапуск» и назовите свой страх — я скажу, сколько сессий понадобится', button: 'Написать «Перезапуск»' },
   },
   en: {
-    metaTitle: 'Hypnosis for Phobias and Fears: Removing Fear in 1–3 Sessions | kolomoitsev.com',
+    metaTitle: 'Hypnosis for Phobias and Fears: Removing Fear in 6–8 Sessions | kolomoitsev.com',
     metaDescription: 'Hypnotherapy for phobias: fear of flying, heights, spiders, dogs, needles, enclosed spaces. Why logic does not help, what research shows, how the work goes.',
     breadcrumb: 'Hypnosis for phobias',
     titleLine1: 'Hypnosis for Phobias and Fears:',
-    titleLine2: 'removing fear in 1–3 sessions',
+    titleLine2: 'removing fear in 6–8 sessions',
     lead: 'You know a plane is the safest form of transport. That the spider in the corner is harmless. That the elevator will not get stuck. Knowing does not help: the body reacts before you have time to think. A phobia is one of the most rewarding requests for hypnotherapy, because it lives exactly where hypnosis has direct access.',
     sections: [
       {
@@ -188,7 +188,7 @@ const content: Record<Locale, ArticleContent> = {
       },
       {
         heading: 'How many sessions are needed',
-        paragraphs: ['A simple specific phobia (spiders, heights, needles) usually takes 1–2 sessions. Fear of flying and claustrophobia, 2–3, because they often have several layers: fear of enclosed space + fear of losing control + fear of panic. Social fears, 2–4. The result is tested not in words but in the real situation: the next flight, dental visit or presentation.'],
+        paragraphs: ['It is usually 6–8 sessions. Fear of flying, claustrophobia and social fears often have several layers: fear of the enclosed space, of losing control, of panic. The result is tested not in words but in the real situation: the next flight, dental visit or presentation.'],
         callout: 'If the fear comes with panic attacks outside the phobic situation, insomnia or low mood, it may be an anxiety disorder rather than an isolated phobia. Then the work takes longer and may require a parallel psychiatric consultation.',
       },
     ],

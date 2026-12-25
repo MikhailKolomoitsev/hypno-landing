@@ -1,40 +1,23 @@
 'use client';
 
-import { useRouter, usePathname } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Button } from '@/components/ui/neu/button';
+import { LOCALES, type Locale } from '@/lib/articles';
 
-const LOCALES = [
-  { code: 'uk', label: 'UA' },
-  { code: 'ru', label: 'RU' },
-  { code: 'en', label: 'EN' },
-];
+const LABEL: Record<Locale, string> = { uk: 'UA', ru: 'RU', en: 'EN' };
 
-export default function LanguageSwitcher() {
-  const locale = useLocale();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const switchLocale = (newLocale: string) => {
-    // Replace the locale segment in the current path
-    const segments = pathname.split('/');
-    segments[1] = newLocale;
-    router.push(segments.join('/') || '/');
-  };
-
+/** Real links (not buttons) so every language version is crawlable. */
+export default function LanguageSwitcher({ locale }: { locale: Locale }) {
+  const rest = usePathname().split('/').slice(2).join('/');
   return (
-    <div className="flex items-center gap-1 px-1.5 py-1 rounded-full border border-white/10 bg-black/30 backdrop-blur-sm">
+    <div className="flex items-center gap-1">
       {LOCALES.map((l) => (
-        <button
-          key={l.code}
-          onClick={() => switchLocale(l.code)}
-          className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 ${
-            locale === l.code
-              ? 'bg-white/15 text-white'
-              : 'text-gray-500 hover:text-gray-300'
-          }`}
-        >
-          {l.label}
-        </button>
+        <Button key={l} asChild size="xs" variant={l === locale ? 'default' : 'ghost'} className="min-w-9 rounded-full font-semibold">
+          <Link href={`/${l}${rest ? `/${rest}` : ''}`} hrefLang={l} aria-current={l === locale ? 'true' : undefined}>
+            {LABEL[l]}
+          </Link>
+        </Button>
       ))}
     </div>
   );
