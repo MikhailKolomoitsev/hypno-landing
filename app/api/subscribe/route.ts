@@ -99,10 +99,7 @@ export async function POST(request: NextRequest) {
         console.error('Resend error:', error);
         // Email saved but sending failed
         return NextResponse.json(
-          {
-            message: 'Email saved but sending failed. Please check your Resend configuration.',
-            error: error.message
-          },
+          { message: 'Email saved but sending failed. Please check your Resend configuration.' },
           { status: 500 }
         );
       }
@@ -117,10 +114,7 @@ export async function POST(request: NextRequest) {
     } catch (emailError: any) {
       console.error('Email sending error:', emailError);
       return NextResponse.json(
-        {
-          message: 'Email saved but sending failed',
-          error: emailError.message
-        },
+        { message: 'Email saved but sending failed' },
         { status: 500 }
       );
     }
@@ -128,34 +122,7 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.error('Subscription error:', error);
     return NextResponse.json(
-      { error: 'Failed to process subscription', details: error.message },
-      { status: 500 }
-    );
-  }
-}
-
-// GET endpoint to retrieve all subscribers (protected - you should add authentication)
-export async function GET(request: NextRequest) {
-  try {
-    // TODO: Add authentication here
-    // const authHeader = request.headers.get('authorization');
-    // if (authHeader !== `Bearer ${process.env.ADMIN_SECRET}`) {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    // }
-
-    const emails = await readEmails();
-
-    return NextResponse.json(
-      {
-        count: emails.length,
-        subscribers: emails
-      },
-      { status: 200 }
-    );
-  } catch (error: any) {
-    console.error('Error fetching subscribers:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch subscribers', details: error.message },
+      { error: 'Failed to process subscription' },
       { status: 500 }
     );
   }
