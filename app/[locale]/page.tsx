@@ -123,6 +123,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <a href="#reviews">{t('hero.reviews')}</a>
               </Button>
             </div>
+            <a href="#story" className="mt-4 inline-block py-1 text-sm font-semibold hover:underline">{home.story.link}</a>
             <ul className="rise mt-7 flex flex-wrap gap-2.5" style={{ '--delay': '300ms' } as React.CSSProperties}>
               {(['chip1', 'chip2', 'chip3'] as const).map((k) => (
                 <li key={k}><Badge className="h-auto px-3 py-1.5 whitespace-normal">{t(`hero.${k}`)}</Badge></li>
@@ -137,6 +138,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="mx-auto max-w-4xl px-4">
           <Stats items={home.stats} />
         </div>
+
+        <section id="story" className={section}>
+          <Heading label={home.story.label} title={home.story.title} />
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+            <div>
+              <Card className="reveal gap-3 p-4">
+                <LiteYouTube id="O8prn_Gi4Bw" title={home.story.videoTitle} />
+                <h3 className="px-1 font-semibold">{home.story.videoTitle}</h3>
+                <p className="px-1 text-sm text-(--neu-text-muted)">{home.story.videoNote}</p>
+              </Card>
+              <p className="mt-6 text-center text-xl font-bold text-accent">«{home.story.quote}»</p>
+            </div>
+            <div className="space-y-4 leading-relaxed">
+              {home.story.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              <CtaButton>{t('hero.cta')}</CtaButton>
+            </div>
+          </div>
+        </section>
 
         <section id="reviews" className={section}>
           <Heading label={t('testimonials.label')} title={t('testimonials.title')} desc={t('testimonials.desc')} />
@@ -178,13 +197,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         <section className={section}>
           <Heading label={t('how.label')} title={t('how.title')} />
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="mx-auto max-w-3xl">
             <Steps items={[1, 2, 3].map((i) => ({ title: t(`how.step${i}Title`), text: t(`how.step${i}Text`) }))} />
-            <Card className="reveal gap-3 p-4">
-              <LiteYouTube id="O8prn_Gi4Bw" title={t('video.title')} />
-              <h3 className="px-1 font-semibold">{t('video.title')}</h3>
-              <p className="px-1 text-sm text-(--neu-text-muted)">{t('video.desc')}</p>
-            </Card>
           </div>
           <div className="mt-10">
             <Cards columns={3} items={[1, 2, 3].map((i) => ({ title: t(`stats.reason${i}Title`), text: t(`stats.reason${i}Text`) }))} />
