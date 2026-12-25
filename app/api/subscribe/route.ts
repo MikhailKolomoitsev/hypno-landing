@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { promises as fs } from 'fs';
-import path from 'path';
 import GuideEmail from '@/emails/GuideEmail';
 
 // Initialize Resend only if API key is available
@@ -9,48 +7,17 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
-// /tmp works both locally and on Vercel serverless
-const emailsFilePath = '/tmp/subscribers.json';
-
-// Function to read existing emails
-async function readEmails() {
-  try {
-    const fileContent = await fs.readFile(emailsFilePath, 'utf-8');
-    return JSON.parse(fileContent);
-  } catch (error) {
-    // If file doesn't exist, return empty array
-    return [];
-  }
+// Subscribers live in Resend contacts (Dashboard → Audience). Managing contacts
+// needs an API key that is allowed to do more than send mail.
+async function isSubscribed(client: Resend, email: string) {
+  const { data } = await client.contacts.get({ email });
+  return Boolean(data);
 }
 
-// Function to save email
-async function saveEmail(email: string) {
-  try {
-    const emails = await readEmails();
-
-    // Check if email already exists
-    const existingEmail = emails.find((e: any) => e.email === email);
-    if (existingEmail) {
-      return { alreadyExists: true };
-    }
-
-    // Add new email with timestamp
-    const newEntry = {
-      email,
-      subscribedAt: new Date().toISOString(),
-      ip: null, // You can add IP if needed
-    };
-
-    emails.push(newEntry);
-
-    // Write to file
-    await fs.writeFile(emailsFilePath, JSON.stringify(emails, null, 2));
-
-    return { success: true };
-  } catch (error) {
-    console.error('Error saving email:', error);
-    throw error;
-  }
+async function saveContact(client: Resend, email: string) {
+  const { error } = await client.contacts.create({ email });
+  // Don't fail the request: the visitor should still get the guide
+  if (error) console.error('Resend contact was not saved:', error);
 }
 
 export async function POST(request: NextRequest) {
@@ -65,27 +32,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save email to file
-    const saveResult = await saveEmail(email);
+    if (!resend) {
+      console.error('RESEND_API_KEY is not configured: cannot save or send.');
+      return NextResponse.json(
+        { message: 'Email delivery not configured' },
+        { status: 500 }
+      );
+    }
 
-    if (saveResult.alreadyExists) {
+    if (await isSubscribed(resend, email)) {
       return NextResponse.json(
         { message: 'Email already subscribed' },
         { status: 200 }
       );
     }
 
-    // Send email using Resend
-    if (!resend) {
-      console.warn('Resend API key not configured. Email saved but not sent.');
-      return NextResponse.json(
-        {
-          message: 'Email saved. Configure RESEND_API_KEY to enable email sending.',
-          warning: 'Email delivery not configured'
-        },
-        { status: 200 }
-      );
-    }
+    // Saved before sending, so the address is kept even if delivery fails
+    await saveContact(resend, email);
 
     try {
       const { data, error } = await resend.emails.send({
