@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, CheckList, Steps } from '../components/blocks';
 
 const SLUG = 'rehresyvnyy-hipnoz';
 
@@ -103,50 +104,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.rememberTitle, a: `${t.remember1} ${t.remember2}` }, { q: t.countTitle, a: t.count }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whatTitle}</h2>
-          <p>{t.what1}</p>
-          <p className="mt-4">{t.what2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.helpTitle}</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {t.help.map((item) => (
-              <div key={item} className="flex items-start gap-2 text-sm text-gray-400 p-3 rounded-xl border border-white/8 bg-white/3">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0 mt-1.5" />{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.howTitle}</h2>
-          <div className="space-y-4">
-            {t.steps.map((item, i) => (
-              <div key={item.title} className="flex gap-4 p-4 rounded-xl border border-white/8 bg-white/3">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-sm">{i + 1}</span>
-                <div>
-                  <div className="text-white font-medium mb-1">{item.title}</div>
-                  <div className="text-gray-500 text-sm">{item.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.rememberTitle}</h2>
-          <p>{t.remember1}</p>
-          <p className="mt-4">{t.remember2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count}</p>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whatTitle}><p>{t.what1}</p><p className="mt-4">{t.what2}</p></Block>
+        <Block title={t.helpTitle}><CheckList columns items={t.help} /></Block>
+        <Block title={t.howTitle}><Steps items={t.steps} /></Block>
+        <Block title={t.rememberTitle}><p>{t.remember1}</p><p className="mt-4">{t.remember2}</p></Block>
+        <Block title={t.countTitle}><p>{t.count}</p></Block>
+      </div>
     </ServiceShell>
   );
 }

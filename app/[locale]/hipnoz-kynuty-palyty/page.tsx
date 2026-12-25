@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata, type Reference } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, CheckList, Note, Steps } from '../components/blocks';
+import { Card } from '@/components/ui/neu/card';
 
 const SLUG = 'hipnoz-kynuty-palyty';
 
@@ -37,7 +39,7 @@ const content = {
     withdrawalTitle: 'Чи є «ломка»?',
     withdrawal: 'Фізична залежність від нікотину проходить за 3–5 днів — і вона набагато слабша, ніж здається. Більшість «ломки» — це психологічний компонент. Саме з ним і працює гіпноз.',
     condTitle: 'Важлива умова',
-    cond1: 'Гіпноз не діє проти волі людини. Ви маєте ', condStrong: 'дійсно хотіти кинути палити', cond2: ' — не «спробувати», не «подивитись що буде». Якщо є реальне бажання — результат майже гарантований.',
+    cond1: 'Гіпноз не діє проти волі людини. Ви маєте ', condStrong: 'дійсно хотіти кинути палити', cond2: ' — не «спробувати», не «подивитись що буде». Реальне бажання помітно підвищує шанси, але не гарантує результат.',
     ctaTitle: 'Готові кинути палити?', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно проконсультую',
   },
   ru: {
@@ -65,7 +67,7 @@ const content = {
     withdrawalTitle: 'Есть ли «ломка»?',
     withdrawal: 'Физическая зависимость от никотина проходит за 3–5 дней — и она намного слабее, чем кажется. Большая часть «ломки» — психологический компонент. Именно с ним и работает гипноз.',
     condTitle: 'Важное условие',
-    cond1: 'Гипноз не действует против воли человека. Вы должны ', condStrong: 'действительно хотеть бросить курить', cond2: ' — не «попробовать», не «посмотреть, что будет». Если есть реальное желание — результат почти гарантирован.',
+    cond1: 'Гипноз не действует против воли человека. Вы должны ', condStrong: 'действительно хотеть бросить курить', cond2: ' — не «попробовать», не «посмотреть, что будет». Реальное желание заметно повышает шансы, но не гарантирует результат.',
     ctaTitle: 'Готовы бросить курить?', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно проконсультирую',
   },
   en: {
@@ -93,7 +95,7 @@ const content = {
     withdrawalTitle: 'Is there withdrawal?',
     withdrawal: 'Physical nicotine dependence passes in 3–5 days, and it is much weaker than it seems. Most of the "withdrawal" is the psychological component. That is exactly what hypnosis works with.',
     condTitle: 'One important condition',
-    cond1: 'Hypnosis does not work against a person\'s will. You must ', condStrong: 'genuinely want to quit', cond2: ', not "try" or "see what happens". If the desire is real, the result is almost guaranteed.',
+    cond1: 'Hypnosis does not work against a person\'s will. You must ', condStrong: 'genuinely want to quit', cond2: ', not "try" or "see what happens". A real wish to quit improves the odds, but does not guarantee the result.',
     ctaTitle: 'Ready to quit smoking?', ctaBefore: 'Message me the code word', ctaAfter: 'and I will give you a free consultation',
   },
 } satisfies Record<Locale, unknown>;
@@ -119,57 +121,18 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       references={references}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button }}
     >
-      <div className="p-6 rounded-2xl border border-green-500/20 bg-green-500/5 mb-10 text-center">
-        <div className="text-4xl font-bold text-green-400 mb-1">{t.statValue}</div>
-        <div className="text-gray-400 text-sm">{t.statLabel}<br /><span className="text-gray-600 text-xs">{t.statSource}</span></div>
-        <p className="mt-4 text-left text-xs text-gray-500 leading-relaxed border-t border-white/5 pt-3">{t.evidenceNote}</p>
+      <Card className="reveal mb-12 items-center gap-3 p-6 text-center">
+        <div className="text-3xl font-extrabold text-accent sm:text-4xl">{t.statValue}</div>
+        <div className="text-sm">{t.statLabel}<br /><span className="text-xs text-(--neu-text-muted)">{t.statSource}</span></div>
+        <p className="text-left text-xs leading-relaxed text-(--neu-text-muted)">{t.evidenceNote}</p>
+      </Card>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whyTitle}><p className="mb-4">{t.whyIntro}</p><CheckList tone="next" items={t.whyList} /><p className="mt-4">{t.whyOutro}</p></Block>
+        <Block title={t.sessionTitle}><Steps items={t.steps} /></Block>
+        <Block title={t.countTitle}><p>{t.count1a}<strong>{t.count1strong}</strong>{t.count1b}</p><p className="mt-4">{t.count2}</p></Block>
+        <Block title={t.withdrawalTitle}><p>{t.withdrawal}</p></Block>
+        <Block title={t.condTitle}><Note>{t.cond1}<strong>{t.condStrong}</strong>{t.cond2}</Note></Block>
       </div>
-
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whyTitle}</h2>
-          <p>{t.whyIntro}</p>
-          <ul className="mt-3 space-y-2 text-gray-400 text-sm">
-            {t.whyList.map((li) => (
-              <li key={li} className="flex items-start gap-2"><span className="text-gray-600 mt-0.5">→</span> {li}</li>
-            ))}
-          </ul>
-          <p className="mt-4">{t.whyOutro}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.sessionTitle}</h2>
-          <div className="space-y-3">
-            {t.steps.map((item) => (
-              <div key={item.title} className="flex gap-4 p-4 rounded-xl border border-white/8 bg-white/3">
-                <span className="text-green-400 font-bold text-sm flex-shrink-0 mt-0.5">→</span>
-                <div>
-                  <div className="text-white font-medium text-sm mb-1">{item.title}</div>
-                  <div className="text-gray-500 text-sm">{item.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count1a}<strong className="text-white">{t.count1strong}</strong>{t.count1b}</p>
-          <p className="mt-4">{t.count2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.withdrawalTitle}</h2>
-          <p>{t.withdrawal}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.condTitle}</h2>
-          <div className="p-5 rounded-2xl border border-yellow-500/15 bg-yellow-500/5">
-            <p className="text-gray-300 text-sm">{t.cond1}<strong className="text-white">{t.condStrong}</strong>{t.cond2}</p>
-          </div>
-        </div>
-      </section>
     </ServiceShell>
   );
 }

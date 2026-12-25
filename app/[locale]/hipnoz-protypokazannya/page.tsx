@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, Cards, CheckList } from '../components/blocks';
 
 const SLUG = 'hipnoz-protypokazannya';
 
@@ -117,59 +118,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       titleLine1={t.title1} titleLine2={t.title2} lead={t.lead}
       cta={{ title: t.ctaTitle, text: t.ctaText, button: CODE_WORD[locale].button }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whatTitle}</h2>
-          <p>{t.what1}</p>
-          <p className="mt-4">{t.what2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.absTitle}</h2>
-          <p className="text-gray-500 text-sm mb-4">{t.absSub}</p>
-          <div className="space-y-3">
-            {t.abs.map((item) => (
-              <div key={item.title} className="flex gap-3 p-4 rounded-xl border border-red-500/15 bg-red-500/5">
-                <span className="text-red-400 flex-shrink-0 mt-0.5">✕</span>
-                <div>
-                  <div className="text-white font-medium text-sm mb-1">{item.title}</div>
-                  <div className="text-gray-500 text-sm">{item.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.relTitle}</h2>
-          <p className="text-gray-500 text-sm mb-4">{t.relSub}</p>
-          <div className="space-y-2">
-            {t.rel.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 p-3 rounded-xl border border-yellow-500/10 bg-yellow-500/5 text-sm text-gray-400">
-                <span className="text-yellow-400 mt-0.5 flex-shrink-0">⚠</span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.harmTitle}</h2>
-          <p>{t.harm1}</p>
-          <p className="mt-4">{t.harm2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.mythsTitle}</h2>
-          <div className="space-y-4">
-            {t.myths.map((item) => (
-              <div key={item.myth} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-red-400 text-sm font-medium mb-1">{t.mythLabel}: «{item.myth}»</div>
-                <div className="text-gray-400 text-sm"><span className="text-green-400 font-medium">{t.factLabel}:</span> {item.fact}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whatTitle}><p>{t.what1}</p><p className="mt-4">{t.what2}</p></Block>
+        <Block title={t.absTitle} sub={t.absSub}><Cards columns={1} items={t.abs} /></Block>
+        <Block title={t.relTitle} sub={t.relSub}><CheckList tone="warn" items={t.rel} /></Block>
+        <Block title={t.harmTitle}><p>{t.harm1}</p><p className="mt-4">{t.harm2}</p></Block>
+        <Block title={t.mythsTitle}>
+          <Cards columns={1} items={t.myths.map((m) => ({ title: `${t.mythLabel}: «${m.myth}»`, text: <><strong>{t.factLabel}:</strong> {m.fact}</> }))} />
+        </Block>
+      </div>
     </ServiceShell>
   );
 }

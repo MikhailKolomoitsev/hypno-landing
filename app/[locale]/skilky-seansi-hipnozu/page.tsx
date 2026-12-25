@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, Cards, Note } from '../components/blocks';
 
 const SLUG = 'skilky-seansi-hipnozu';
 
@@ -29,8 +30,8 @@ const content = {
       { factor: 'Чіткість запиту', text: 'Конкретна проблема вирішується швидше, ніж розмите «хочу стати кращою версією себе».' },
       { factor: 'Глибина трансу', text: 'Деякі люди входять у глибший транс, що прискорює роботу. Але навіть легкий транс дає результат.' },
     ],
-    guaranteeTitle: '100% гарантія результату',
-    guarantee: 'Якщо після сесії ви не відчуєте жодних змін — я повертаю гроші повністю, без запитань. Це не маркетинговий хід: за 3+ роки практики мені не довелося повертати гроші жодному клієнту.',
+    guaranteeTitle: 'Повернення коштів',
+    guarantee: 'Якщо після сесії ви не відчуєте жодних змін — я повертаю гроші повністю, без запитань. Гарантувати лікування чи однаковий результат для кожного неможливо.',
     oneTitle: 'Чи можна зробити одну сесію і зупинитись?',
     one: 'Так, цілком. Після першої зустрічі саме ви вирішуєте, чи йти далі. Я не продаю «пакети» і не вимагаю передоплати за кілька сесій наперед — кожна зустріч закрита сама по собі, зі своїм конкретним результатом.',
     ctaTitle: 'Дізнайтесь, скільки потрібно саме вам', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно проконсультую по вашій ситуації',
@@ -58,8 +59,8 @@ const content = {
       { factor: 'Чёткость запроса', text: 'Конкретная проблема решается быстрее, чем размытое «хочу стать лучшей версией себя».' },
       { factor: 'Глубина транса', text: 'Некоторые люди входят в более глубокий транс, что ускоряет работу. Но даже лёгкий транс даёт результат.' },
     ],
-    guaranteeTitle: '100% гарантия результата',
-    guarantee: 'Если после сессии вы не почувствуете никаких изменений — я возвращаю деньги полностью, без вопросов. Это не маркетинговый ход: за 3+ года практики мне не пришлось возвращать деньги ни одному клиенту.',
+    guaranteeTitle: 'Возврат денег',
+    guarantee: 'Если после сессии вы не почувствуете никаких изменений — я возвращаю деньги полностью, без вопросов. Гарантировать излечение или одинаковый результат для каждого невозможно.',
     oneTitle: 'Можно ли сделать одну сессию и остановиться?',
     one: 'Да, вполне. После первой встречи именно вы решаете, идти ли дальше. Я не продаю «пакеты» и не требую предоплаты за несколько сессий вперёд — каждая встреча закрыта сама по себе, со своим конкретным результатом.',
     ctaTitle: 'Узнайте, сколько нужно именно вам', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно проконсультирую по вашей ситуации',
@@ -87,8 +88,8 @@ const content = {
       { factor: 'Clarity of the request', text: 'A specific problem is solved faster than a vague "I want to become a better version of myself".' },
       { factor: 'Depth of trance', text: 'Some people enter a deeper trance, which speeds up the work. But even a light trance produces results.' },
     ],
-    guaranteeTitle: '100% results guarantee',
-    guarantee: 'If you feel no change at all after a session, I refund the full amount, no questions asked. This is not a marketing trick: in 3+ years of practice I have not had to refund a single client.',
+    guaranteeTitle: 'Refunds',
+    guarantee: 'If you feel no change at all after a session, I refund the full amount, no questions asked. Nobody can guarantee a cure or the same result for everyone.',
     oneTitle: 'Can I do one session and stop?',
     one: 'Yes, absolutely. After the first meeting it is you who decides whether to continue. I do not sell "packages" or require prepayment for several sessions; each meeting is complete in itself, with its own concrete result.',
     ctaTitle: 'Find out how many you need', ctaBefore: 'Message me the code word', ctaAfter: 'and I will give you a free consultation on your situation',
@@ -115,48 +116,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.oneTitle, a: t.one }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-6">{t.tableTitle}</h2>
-          <div className="space-y-3">
-            {t.rows.map((item) => (
-              <div key={item.problem} className="flex items-start gap-4 p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="flex-1">
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-white font-medium">{item.problem}</span>
-                    <span className="px-3 py-1 rounded-full bg-green-500/15 border border-green-500/20 text-green-400 text-xs font-medium">{item.sessions}</span>
-                  </div>
-                  <div className="text-gray-500 text-sm mt-1">{item.note}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.factorsTitle}</h2>
-          <div className="space-y-3">
-            {t.factors.map((item) => (
-              <div key={item.factor} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-green-400 font-medium text-sm mb-1">{item.factor}</div>
-                <div className="text-gray-400 text-sm">{item.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.guaranteeTitle}</h2>
-          <div className="p-6 rounded-2xl border border-green-500/20 bg-green-500/5">
-            <p className="text-gray-300">{t.guarantee}</p>
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.oneTitle}</h2>
-          <p>{t.one}</p>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.tableTitle}><Cards columns={1} items={t.rows.map((r) => ({ title: `${r.problem} — ${r.sessions}`, text: r.note }))} /></Block>
+        <Block title={t.factorsTitle}><Cards columns={1} items={t.factors.map((f) => ({ title: f.factor, text: f.text }))} /></Block>
+        <Block title={t.guaranteeTitle}><Note>{t.guarantee}</Note></Block>
+        <Block title={t.oneTitle}><p>{t.one}</p></Block>
+      </div>
     </ServiceShell>
   );
 }

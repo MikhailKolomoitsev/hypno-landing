@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, Cards, CheckList } from '../components/blocks';
 
 const SLUG = 'rozkryttya-tvorchoho-potentsialu';
 const ICONS = ['🔓', '🎯', '⚡', '🌱'];
@@ -128,66 +129,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.countTitle, a: t.count }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button, note: t.note }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whatTitle}</h2>
-          <p>{t.what1}</p>
-          <p className="mt-4">{t.what2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.blocksTitle}</h2>
-          <div className="space-y-3">
-            {t.blocks.map((item) => (
-              <div key={item.title} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-white font-medium text-sm mb-1.5">{item.title}</div>
-                <div className="text-gray-500 text-sm">{item.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.howTitle}</h2>
-          <p>{t.how}</p>
-          <div className="mt-6 grid sm:grid-cols-2 gap-3">
-            {t.cards.map((card, i) => (
-              <div key={card.title} className="p-4 rounded-xl border border-white/8 bg-white/3">
-                <div className="text-2xl mb-2">{ICONS[i]}</div>
-                <div className="text-white font-medium text-sm mb-1">{card.title}</div>
-                <div className="text-gray-500 text-sm">{card.text}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whoTitle}</h2>
-          <div className="space-y-2">
-            {t.who.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-sm text-gray-400 py-1.5">
-                <span className="text-green-400 mt-0.5 flex-shrink-0">✓</span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.afterTitle}</h2>
-          <div className="p-6 rounded-2xl border border-green-500/15 bg-green-500/5 space-y-3">
-            {t.after.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-sm text-gray-300">
-                <span className="text-green-400 mt-0.5 flex-shrink-0">→</span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count}</p>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whatTitle}><p>{t.what1}</p><p className="mt-4">{t.what2}</p></Block>
+        <Block title={t.blocksTitle}><Cards columns={1} items={t.blocks} /></Block>
+        <Block title={t.howTitle}><p className="mb-6">{t.how}</p><Cards items={t.cards.map((c, i) => ({ ...c, icon: ICONS[i] }))} /></Block>
+        <Block title={t.whoTitle}><CheckList items={t.who} /></Block>
+        <Block title={t.afterTitle}><CheckList tone="next" items={t.after} /></Block>
+        <Block title={t.countTitle}><p>{t.count}</p></Block>
+      </div>
     </ServiceShell>
   );
 }

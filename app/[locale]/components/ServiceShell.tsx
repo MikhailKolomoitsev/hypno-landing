@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import JsonLd from '../../components/JsonLd';
-import SiteFooter from './SiteFooter';
+import { setRequestLocale } from 'next-intl/server';
+import Faq from './Faq';
+import PageShell, { ClosingCta, PageTitle } from './PageShell';
+import { Block, LinkCards } from './blocks';
 import { ARTICLES, BASE_URL, LOCALES, TELEGRAM_URL, ogImage, type Locale } from '../../../lib/articles';
 import { SERVICE_RELATED } from '../../../lib/pages';
 
@@ -62,12 +63,14 @@ export default function ServiceShell({
   locale, slug, breadcrumb, serviceName, serviceDescription,
   titleLine1, titleLine2, lead, hero, children, faq, references, cta, wide, extraJsonLd = [],
 }: Props) {
+  setRequestLocale(locale);
   const ui = UI[locale];
   const related = (SERVICE_RELATED[slug] ?? []).map((s) => ARTICLES.find((a) => a.slug === s)).filter((a): a is NonNullable<typeof a> => !!a);
   const url = `${BASE_URL}/${locale}/${slug}`;
 
   const provider = {
     '@type': 'Person',
+    '@id': `${BASE_URL}/#person`,
     name: ui.author,
     jobTitle: ui.jobTitle,
     url: `${BASE_URL}/${locale}`,
@@ -105,97 +108,30 @@ export default function ServiceShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#080810] text-white">
-      <div className="site-bg" />
+    <PageShell locale={locale} wide={wide} crumbs={[{ label: ui.home, href: `/${locale}` }, { label: breadcrumb }]}>
       <JsonLd data={jsonLd} />
-
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/5 bg-black/30 backdrop-blur-md">
-        <Link href={`/${locale}`} className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-          </svg>
-          {ui.home}
-        </Link>
-        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 rounded-full bg-green-500 hover:bg-green-400 text-black text-sm font-semibold transition-all">
-          <Image src="/telegram-svgrepo-com.svg" alt="Telegram" width={14} height={14} />
-          {ui.book}
-        </a>
-      </header>
-
-      <main className={`relative z-10 ${wide ? 'max-w-4xl' : 'max-w-3xl'} mx-auto px-6 pt-28 pb-20`}>
-        <nav className="text-xs text-gray-600 mb-8">
-          <Link href={`/${locale}`} className="hover:text-gray-400">{ui.home}</Link>
-          <span className="mx-2">/</span>
-          <span className="text-gray-400">{breadcrumb}</span>
-        </nav>
-
-        {hero ?? (
-          <>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-6" style={{ letterSpacing: '-0.03em' }}>
-              {titleLine1}<br />
-              <span className="bg-gradient-to-r from-green-400 to-emerald-300 bg-clip-text text-transparent">{titleLine2}</span>
-            </h1>
-            {lead && <p className="text-gray-400 text-lg leading-relaxed mb-10">{lead}</p>}
-          </>
-        )}
-
-        {children}
-
-        {faq?.length ? (
-          <section className="mt-10 text-gray-300">
-            <h2 className="text-white text-2xl font-bold mb-4">FAQ</h2>
-            <div className="space-y-3">
-              {faq.map((f) => (
-                <details key={f.q} className="group p-4 rounded-xl border border-white/8 bg-white/3">
-                  <summary className="cursor-pointer text-white font-medium list-none flex justify-between gap-4">
-                    {f.q}<span className="text-green-400 group-open:rotate-45 transition-transform">+</span>
-                  </summary>
-                  <p className="mt-3 text-gray-400 text-sm">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {references?.length ? (
-          <section className="mt-10">
-            <h2 className="text-white text-lg font-bold mb-3">{ui.references}</h2>
-            <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-500">
+      {hero ?? <PageTitle line1={titleLine1} line2={titleLine2} lead={lead} />}
+      {children}
+      {faq?.length ? <div className="mt-12"><Block title="FAQ"><Faq items={faq} /></Block></div> : null}
+      {references?.length ? (
+        <div className="mt-12">
+          <Block title={ui.references}>
+            <ol className="list-decimal space-y-2 pl-5 text-sm text-(--neu-text-muted)">
               {references.map((r) => (
-                <li key={r.url}>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="hover:text-green-400 underline decoration-white/20">{r.label}</a>
-                </li>
+                <li key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer" className="break-words underline">{r.label}</a></li>
               ))}
             </ol>
-          </section>
-        ) : null}
-
-        <div className="mt-14 p-8 rounded-3xl border border-white/10 bg-gradient-to-br from-purple-900/30 to-black/30 text-center">
-          <h2 className="text-white text-2xl font-bold mb-3">{cta.title}</h2>
-          <p className="text-gray-400 text-sm mb-6">{cta.text}</p>
-          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold transition-all hover:scale-105 text-sm shadow-lg shadow-green-600/30">
-            <Image src="/telegram-svgrepo-com.svg" alt="Telegram" width={18} height={18} />
-            {cta.button}
-          </a>
-          <p className="mt-4 text-xs text-gray-600">{cta.note ?? `${ui.cert} · ${ui.author}`}</p>
+          </Block>
         </div>
-
-        {related.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-white text-xl font-bold mb-4">{ui.readAlso}</h2>
-            <div className="grid sm:grid-cols-3 gap-3">
-              {related.map((a) => (
-                <Link key={a.slug} href={`/${locale}/${a.slug}`} className="p-4 rounded-xl border border-white/8 bg-white/3 hover:border-green-500/30 hover:bg-white/5 transition-colors block">
-                  <div className="text-white text-sm font-medium mb-1">{a.title[locale]}</div>
-                  <div className="text-gray-500 text-xs">{a.short[locale]}</div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </main>
-      <SiteFooter locale={locale} />
-    </div>
+      ) : null}
+      <ClosingCta title={cta.title} text={cta.text} button={cta.button} note={cta.note ?? `${ui.cert} · ${ui.author}`} />
+      {related.length > 0 && (
+        <section className="mt-14">
+          <h2 className="mb-4 text-xl font-bold">{ui.readAlso}</h2>
+          <LinkCards items={related.map((a) => ({ href: `/${locale}/${a.slug}`, title: a.title[locale], text: a.short[locale] }))} />
+        </section>
+      )}
+    </PageShell>
   );
 }
 
@@ -209,7 +145,7 @@ export const CODE_WORD: Record<Locale, { word: string; button: string }> = {
 export function CtaText({ before, locale, after }: { before: string; locale: Locale; after: string }) {
   return (
     <>
-      {before} <span className="text-white font-semibold">{CODE_WORD[locale].word}</span> {after}
+      {before} <strong>{CODE_WORD[locale].word}</strong> {after}
     </>
   );
 }

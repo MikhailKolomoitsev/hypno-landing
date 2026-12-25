@@ -1,79 +1,55 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+/* neu (MIT, (c) Beyond The Innovation), copied from github.com/BeyondTheInnovation/bti4-neu @ 73858a4 */
+@import "./neu-theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --neu-surface: oklch(0.935 0.01 190);
+  --accent: oklch(0.44 0.08 185);
+  --accent-strong: oklch(0.37 0.075 185);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* fallback colours for browsers without relative colour syntax */
+body { background: #e4ecec; color: #1d2b2b; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+:target { scroll-margin-top: 6rem; }
+
+/* solid accent for the primary CTA; keeps neu shape, shadows and press */
+.cta {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+.cta:hover { background: var(--accent-strong) !important; }
+
+/* FAQ answers stay in the HTML for crawlers, hidden while closed */
+[data-slot="accordion-content"][data-state="closed"] { display: none; }
+
+.sheet-scroll { overflow-y: auto; overscroll-behavior: contain; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* entrance for above-the-fold blocks: transform only on the LCP heading */
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--delay, 0ms); }
+  .rise-solid { animation: rise-solid 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+  .lift { transition: translate 0.25s ease; }
+  .lift:hover { translate: 0 -3px; }
+
+  /* scroll reveal without JavaScript; unsupported browsers simply show the content */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
 
-html, body {
-  height: 100%;
-  background: transparent;
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Needed only for the snap-scroll landing page */
-body.snap-page {
-  overflow: hidden;
-}
-
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: #0a0a0a url('/bg-desktop.jpg') center center / cover no-repeat;
-}
-
-@media (max-width: 640px) {
-  .site-bg {
-    background-image: url('/bg-mobile.jpg');
-  }
-}
-
-h1, h2, h3 {
-  font-family: var(--font-inter), system-ui, sans-serif;
-  letter-spacing: -0.03em;
-  font-weight: 700;
-}
-
-.scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-@keyframes shimmer {
-  0%   { background-position: 200% center; }
-  100% { background-position: -200% center; }
-}
-
-.text-shimmer {
-  background: linear-gradient(
-    90deg,
-    #7a7a7a   0%,
-    #b8985a  15%,
-    #e8d080  30%,
-    #fffbe8  45%,
-    #e8d080  60%,
-    #b8985a  75%,
-    #9a9a9a  85%,
-    #7a7a7a 100%
-  );
-  background-size: 250% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: shimmer 8s ease-in-out infinite;
-}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes rise-solid { from { transform: translateY(14px); } }

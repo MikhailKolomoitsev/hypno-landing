@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { ARTICLES, BASE_URL, LOCALES } from "../lib/articles";
 
 /** Bump when static pages change materially — a constantly moving date gets ignored by crawlers. */
-const SITE_UPDATED = new Date("2026-10-14");
+const SITE_UPDATED = new Date("2026-12-25");
 
 const alternates = (path: string) => ({
   languages: Object.fromEntries([...LOCALES.map((l) => [l, `${BASE_URL}/${l}${path}`]), ["x-default", `${BASE_URL}/uk${path}`]]),

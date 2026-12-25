@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, Cards, CheckList, Note } from '../components/blocks';
 
 const SLUG = 'hipnoz-dlya-schudnennya';
 
@@ -109,56 +110,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       faq={[{ q: t.countTitle, a: t.count }, { q: t.whyTitle, a: t.why }]}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button }}
     >
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whyTitle}</h2>
-          <p>{t.why}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.changeTitle}</h2>
-          <div className="space-y-3">
-            {t.changes.map((item) => (
-              <div key={item.before} className="flex items-center gap-3 p-3 rounded-xl border border-white/8 bg-white/3">
-                <div className="flex-1 text-sm text-red-400/80">{item.before}</div>
-                <svg className="w-5 h-5 text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-                <div className="flex-1 text-sm text-green-400/80 text-right">{item.after}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.notMagicTitle}</h2>
-          <div className="p-5 rounded-2xl border border-yellow-500/15 bg-yellow-500/5">
-            <p className="text-gray-300 text-sm">{t.notMagic1}<strong className="text-white">{t.notMagicStrong}</strong>{t.notMagic2}</p>
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.sessionTitle}</h2>
-          <p>{t.session1}</p>
-          <p className="mt-4">{t.session2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.countTitle}</h2>
-          <p>{t.count}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whoTitle}</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {t.who.map((item) => (
-              <div key={item} className="flex items-center gap-2 text-sm text-gray-400 p-3 rounded-xl border border-white/8 bg-white/3">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />{item}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whyTitle}><p>{t.why}</p></Block>
+        <Block title={t.changeTitle}><Cards columns={1} items={t.changes.map((c) => ({ title: c.before, text: <>→ {c.after}</> }))} /></Block>
+        <Block title={t.notMagicTitle}><Note>{t.notMagic1}<strong>{t.notMagicStrong}</strong>{t.notMagic2}</Note></Block>
+        <Block title={t.sessionTitle}><p>{t.session1}</p><p className="mt-4">{t.session2}</p></Block>
+        <Block title={t.countTitle}><p>{t.count}</p></Block>
+        <Block title={t.whoTitle}><CheckList columns items={t.who} /></Block>
+      </div>
     </ServiceShell>
   );
 }

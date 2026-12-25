@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceShell, { CODE_WORD, CtaText, serviceMetadata } from '../components/ServiceShell';
 import { LOCALES, isLocale, type Locale } from '../../../lib/articles';
+import { Block, CheckList, Stats, Steps } from '../components/blocks';
 
 const SLUG = 'hipnoterapevt-onlayn';
 
@@ -12,7 +13,7 @@ const content = {
     breadcrumb: 'Гіпнотерапевт онлайн',
     title1: 'Гіпнотерапевт онлайн —', title2: 'сесії без виїзду',
     lead: 'Сесія по відеозв\'язку — це та ж сама гіпнотерапія, тільки без потреби кудись їхати. Результат не залежить від того, де ви живете: великому місті чи маленькому містечку з не дуже швидким інтернетом.',
-    stats: [{ value: '100+', label: 'онлайн-клієнтів' }, { value: '12', label: 'країн світу' }, { value: '100%', label: 'гарантія результату' }],
+    stats: [{ value: '100+', label: 'онлайн-клієнтів' }, { value: '12', label: 'країн світу' }, { value: '30', label: 'хв безкоштовно' }],
     whyTitle: 'Чому онлайн — це так само ефективно?',
     why1: 'Гіпнотерапія працює через голос і спрямовану увагу, а не через фізичний дотик чи присутність в одній кімнаті. Тому якісні навушники й стабільний відеозв\'язок дають практично той самий ефект, що й очна зустріч — за роки роботи онлайн я не помітив суттєвої різниці в результатах.',
     why2: 'Головна умова з мого боку проста: тихе місце на 60–90 хвилин, де вас точно ніхто не відволікатиме.',
@@ -36,7 +37,7 @@ const content = {
     breadcrumb: 'Гипнотерапевт онлайн',
     title1: 'Гипнотерапевт онлайн —', title2: 'сессии без выезда',
     lead: 'Сессия по видеосвязи — это та же гипнотерапия, только без необходимости куда-то ехать. Результат не зависит от того, где вы живёте: в большом городе или маленьком городке с не очень быстрым интернетом.',
-    stats: [{ value: '100+', label: 'онлайн-клиентов' }, { value: '12', label: 'стран мира' }, { value: '100%', label: 'гарантия результата' }],
+    stats: [{ value: '100+', label: 'онлайн-клиентов' }, { value: '12', label: 'стран мира' }, { value: '30', label: 'мин бесплатно' }],
     whyTitle: 'Почему онлайн — это так же эффективно?',
     why1: 'Гипнотерапия работает через голос и направленное внимание, а не через физическое прикосновение или присутствие в одной комнате. Поэтому качественные наушники и стабильная видеосвязь дают практически тот же эффект, что и очная встреча — за годы работы онлайн я не заметил существенной разницы в результатах.',
     why2: 'Главное условие с моей стороны простое: тихое место на 60–90 минут, где вас точно никто не отвлечёт.',
@@ -60,7 +61,7 @@ const content = {
     breadcrumb: 'Online hypnotherapist',
     title1: 'Online Hypnotherapist —', title2: 'sessions without travel',
     lead: 'A video session is the same hypnotherapy, just without the need to go anywhere. The result does not depend on where you live: a big city or a small town with so-so internet.',
-    stats: [{ value: '100+', label: 'online clients' }, { value: '12', label: 'countries' }, { value: '100%', label: 'results guarantee' }],
+    stats: [{ value: '100+', label: 'online clients' }, { value: '12', label: 'countries' }, { value: '30', label: 'min free' }],
     whyTitle: 'Why online is just as effective',
     why1: 'Hypnotherapy works through voice and directed attention, not through physical touch or being in the same room. So good headphones and a stable video connection give practically the same effect as meeting in person; over years of working online I have not seen a meaningful difference in results.',
     why2: 'My one condition is simple: a quiet place for 60–90 minutes where nobody will interrupt you.',
@@ -99,57 +100,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       titleLine1={t.title1} titleLine2={t.title2} lead={t.lead}
       cta={{ title: t.ctaTitle, text: <CtaText before={t.ctaBefore} locale={locale} after={t.ctaAfter} />, button: CODE_WORD[locale].button, note: t.note }}
     >
-      <div className="grid grid-cols-3 gap-4 mb-12">
-        {t.stats.map((s) => (
-          <div key={s.label} className="text-center p-4 rounded-2xl border border-white/8 bg-white/3">
-            <div className="text-2xl font-bold text-green-400 mb-1">{s.value}</div>
-            <div className="text-xs text-gray-500">{s.label}</div>
-          </div>
-        ))}
+      <Stats items={t.stats} />
+      <div className="space-y-12 leading-relaxed">
+        <Block title={t.whyTitle}><p>{t.why1}</p><p className="mt-4">{t.why2}</p></Block>
+        <Block title={t.howTitle}><Steps items={t.steps} /></Block>
+        <Block title={t.helpTitle}><CheckList columns items={t.help} /></Block>
+        <Block title={t.needTitle}><CheckList items={t.need} /></Block>
       </div>
-
-      <section className="space-y-10 text-gray-300 leading-relaxed">
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.whyTitle}</h2>
-          <p>{t.why1}</p>
-          <p className="mt-4">{t.why2}</p>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.howTitle}</h2>
-          <div className="space-y-4">
-            {t.steps.map((item, i) => (
-              <div key={item.title} className="flex gap-4 p-4 rounded-xl border border-white/8 bg-white/3">
-                <span className="flex-shrink-0 w-8 h-8 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-green-400 font-bold text-sm">{i + 1}</span>
-                <div>
-                  <div className="text-white font-medium mb-1">{item.title}</div>
-                  <div className="text-gray-500 text-sm">{item.text}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.helpTitle}</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {t.help.map((item) => (
-              <div key={item} className="flex items-center gap-2 text-sm text-gray-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-white text-2xl font-bold mb-4">{t.needTitle}</h2>
-          <ul className="space-y-2 text-gray-400 text-sm">
-            {t.need.map((item) => (
-              <li key={item} className="flex items-start gap-2"><span className="text-green-400 mt-0.5">✓</span> {item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </ServiceShell>
   );
 }

@@ -1,13 +1,14 @@
 {
-  "sticky": "Free 30-min Consultation",
   "hero": {
-    "badge": "100+ clients · 3 years of practice",
-    "title1": "Transformation through",
-    "title2": "Hypnotherapy",
-    "subtitle": "Unlock the path to inner harmony and free yourself from what holds you back",
-    "prop1": "No medication",
-    "prop2": "Online or in-person",
-    "prop3": "Money-back guarantee",
+    "eyebrow": "Online hypnotherapist · Mykhailo Kolomoitsev",
+    "title1": "Anxiety, fear or self-sabotage?",
+    "title2": "Let’s work on the cause",
+    "subtitle": "Hypnotherapy for people who know what needs to change, but something inside keeps holding them back. The first step is a free 30-minute talk.",
+    "cta": "Book a free 30 minutes",
+    "reviews": "Watch video reviews",
+    "chip1": "Certified Master Hypnotherapist",
+    "chip2": "100+ clients · 3+ years of practice",
+    "chip3": "Online or in person · no pills",
     "formTitle": "Get the free guide",
     "formDesc": "How to align your emotional and rational mind — and make decisions without inner conflict",
     "formPlaceholder": "Enter your email",
@@ -16,8 +17,7 @@
     "formNoSpam": "🔒 No spam. Just the guide.",
     "formSuccess": "Guide sent to your email! Check your inbox.",
     "formError": "Something went wrong. Please try again.",
-    "formNetworkError": "Connection error. Please try later.",
-    "certBadge": "Certified Master Hypnotherapist"
+    "formNetworkError": "Connection error. Please try later."
   },
   "problems": {
     "label": "Sound familiar?",
@@ -33,45 +33,37 @@
     "footerCont": "These are subconscious programs — and hypnotherapy works directly with them."
   },
   "video": {
-    "label": "Watch · 3 minutes",
     "title": "How it works",
-    "desc": "Mykhailo explains the method and why it delivers results where other approaches failed",
-    "cta": "Book your first session"
+    "desc": "Mykhailo explains the method and how the work goes"
   },
   "stats": {
-    "years": "years of practice",
-    "yearsSub": "experience & qualifications",
-    "clients": "clients",
-    "clientsSub": "from 12 countries",
-    "guarantee": "guarantee",
-    "guaranteeSub": "no-questions refund",
     "reasonsTitle": "Three reasons why it works",
-    "reason1Title": "Completely safe",
+    "reason1Title": "You stay in control",
     "reason1Text": "You remain fully conscious and in control. No suggestions against your will — only what you yourself want to change.",
-    "reason2Title": "Fast results",
-    "reason2Text": "1–3 sessions instead of years of therapy. We work on the root cause, not the symptom. No results — full refund.",
+    "reason2Title": "Short-term work",
+    "reason2Text": "A few sessions are often enough. We work with the cause, not only the symptom.",
     "reason3Title": "Personalised approach",
     "reason3Text": "Every session is built around your specific request. No templates — only work tailored to your unique situation."
   },
   "testimonials": {
     "label": "Real results",
     "title": "What clients say",
-    "cta": "I want results like this →",
-    "desc": "11 video testimonials from real people — unscripted and unedited"
+    "desc": "11 video testimonials from real people — unscripted and unedited",
+    "all": "All 11 video reviews"
   },
   "faq": {
     "label": "Common questions",
-    "title": "Addressing your concerns",
+    "title": "Common questions",
     "q1": "Can you get stuck in hypnosis or lose control?",
     "a1": "No. Hypnosis is not sleep or loss of consciousness. You remain fully aware and can exit the trance at any moment. It's more like deep relaxation with focus.",
     "q2": "How many sessions are needed to see results?",
     "a2": "Most clients notice tangible changes after just 1–2 sessions. Deeper transformation typically happens over 3–6 sessions, depending on the issue.",
     "q3": "What if I can't be hypnotised?",
-    "a3": "Everyone can be hypnotised — it's only a question of depth. Even a light trance is sufficient for working with subconscious programs.",
+    "a3": "Most people can enter a trance, though the depth varies. A light trance is often enough to work with. At the consultation we discuss whether the method suits you.",
     "q4": "Are online sessions as effective as in-person?",
-    "a4": "Yes. Online sessions are just as effective. All you need is a quiet space and headphones. Thousands of clients worldwide get excellent results online.",
+    "a4": "Yes, online sessions are full sessions. What matters is a quiet place and headphones.",
     "q5": "What if I don't get results?",
-    "a5": "I offer a 100% results guarantee. If you don't feel a change after the session — I'll refund you in full, no questions asked.",
+    "a5": "If you feel no change after a session, I refund your money. Nobody can guarantee a cure or the same result for everyone.",
     "readMore": "Read more",
     "q6": "Does hypnosis help with depression?",
     "a6": "For mild to moderate depressive states, yes, as a standalone method or alongside psychiatric treatment. A 2019 meta-analysis found the average hypnotherapy participant improved more than 76% of controls. For severe depression, a doctor comes first.",
@@ -100,20 +92,36 @@
     "certAlt": "Certified Master Hypnotherapist certificate — International Academy of Hypnosis"
   },
   "cta": {
-    "badge": "100% Results Guarantee",
-    "spots": "Only 3 spots left this month",
     "title": "Ready for change?",
     "desc": "Send the code word",
     "codeword": "\"Restart\"",
     "descCont": "— and I'll personally walk through your situation in a free 30-minute consultation.",
     "button": "Send \"Restart\"",
-    "footer": "I respond within an hour · No commitment",
-    "copyright": "Professional Hypnotherapy · kolomoitsev.com"
+    "footer": "I reply within an hour · No commitment"
   },
   "articles": {
     "label": "Articles",
     "title": "Go deeper",
     "desc": "What research shows, how the work goes and what to realistically expect, with no magic or promises.",
     "all": "All articles"
+  },
+  "meta": {
+    "title": "Online Hypnotherapist — Mykhailo Kolomoitsev | Hypnotherapy",
+    "description": "Hypnotherapy online and in person: anxiety, fears, procrastination, addictive habits, psychosomatic symptoms. Free 30-minute consultation. 11 video reviews."
+  },
+  "how": {
+    "label": "How it works",
+    "title": "Three steps to your first session",
+    "step1Title": "Message on Telegram",
+    "step1Text": "Send the word \"Restart\" and briefly describe what is bothering you. I reply within an hour.",
+    "step2Title": "30 minutes, free",
+    "step2Text": "We go through your situation, you ask questions, and we see whether the method suits you. No commitment.",
+    "step3Title": "Sessions online or in person",
+    "step3Text": "Online you only need a quiet place and headphones. First changes are often noticeable after 1–2 sessions; deeper work takes 3–6 meetings."
+  },
+  "terms": {
+    "title": "Price and terms",
+    "price": "The session price and payment are discussed at the free consultation, before you decide anything.",
+    "refund": "If you feel no change after a session, I refund your money."
   }
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import CtaButton from './components/CtaButton';
 import { getLocale } from 'next-intl/server';
-import { ARTICLES, TELEGRAM_URL, type Locale } from '../../lib/articles';
+import { ARTICLES, type Locale } from '../../lib/articles';
 import { NAV_UI, SERVICE_PAGES } from '../../lib/pages';
 
 const T: Record<Locale, { title: string; text: string; home: string; popular: string; write: string }> = {
@@ -14,32 +15,27 @@ export default async function NotFound() {
   const locale: Locale = raw === 'ru' || raw === 'en' ? raw : 'uk';
   const t = T[locale];
   const nav = NAV_UI[locale];
-  const linkCls = 'block text-sm text-gray-400 hover:text-white transition-colors py-1';
+  const linkCls = 'block py-1.5 text-sm hover:underline';
 
   return (
-    <div className="min-h-screen bg-[#080810] text-white">
-      <div className="site-bg" />
-      <main className="relative z-10 max-w-3xl mx-auto px-6 pt-28 pb-20">
-        <p className="text-xs font-semibold tracking-widest text-green-400 uppercase mb-3">404</p>
-        <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-4" style={{ letterSpacing: '-0.03em' }}>{t.title}</h1>
-        <p className="text-gray-400 text-lg mb-10">{t.text}</p>
-
-        <div className="grid sm:grid-cols-2 gap-10">
+    <div className="neu-ground min-h-screen">
+      <main className="mx-auto max-w-3xl px-4 py-20">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent">404</p>
+        <h1 className="mb-4 text-3xl font-extrabold sm:text-5xl">{t.title}</h1>
+        <p className="mb-10 text-lg text-(--neu-text-muted)">{t.text}</p>
+        <div className="grid gap-10 sm:grid-cols-2">
           <div>
-            <h2 className="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-3">{nav.pages}</h2>
-            <Link href={`/${locale}`} className={`${linkCls} text-white`}>{t.home}</Link>
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest">{nav.pages}</h2>
+            <Link href={`/${locale}`} className={`${linkCls} font-semibold`}>{t.home}</Link>
             {SERVICE_PAGES.map((p) => <Link key={p.slug} href={`/${locale}/${p.slug}`} className={linkCls}>{p.title[locale]}</Link>)}
           </div>
           <div>
-            <h2 className="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-3">{t.popular}</h2>
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest">{t.popular}</h2>
             {ARTICLES.slice(0, 6).map((a) => <Link key={a.slug} href={`/${locale}/${a.slug}`} className={linkCls}>{a.title[locale]}</Link>)}
-            <Link href={`/${locale}/blog`} className={`${linkCls} text-green-400`}>{nav.allArticles} →</Link>
+            <Link href={`/${locale}/blog`} className={`${linkCls} font-semibold`}>{nav.allArticles} →</Link>
           </div>
         </div>
-
-        <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex mt-12 px-6 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-black font-semibold text-sm transition-all">
-          {t.write}
-        </a>
+        <CtaButton className="mt-12">{t.write}</CtaButton>
       </main>
     </div>
   );
