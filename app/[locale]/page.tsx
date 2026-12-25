@@ -15,11 +15,13 @@ import CtaButton from './components/CtaButton';
 import Faq from './components/Faq';
 import LeadForm from './components/LeadForm';
 import LiteYouTube from './components/LiteYouTube';
+import Picker from './components/Picker';
 import SiteFooter from './components/SiteFooter';
 import SiteHeader from './components/SiteHeader';
 import StickyCta from './components/StickyCta';
 import VideoReviews from './components/VideoReviews';
-import { Cards, CheckList, LinkCards, Note, Steps } from './components/blocks';
+import { Cards, CheckList, LinkCards, Note, Stats, Steps } from './components/blocks';
+import { HOME, TOPICS } from '@/lib/home';
 
 const OG_LOCALE = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_US' };
 const FEATURED = ['shcho-take-hipnoterapiya', 'hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-pry-depresiyi', 'hipnoz-vid-boliu', 'hipnoz-psykhosomatyka', 'hipnoz-vid-bezsonnya'];
@@ -61,6 +63,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations({ locale });
 
+  const home = HOME[locale];
   const videos = testimonialsFor(locale);
   const articles = FEATURED.map((slug) => ARTICLES.find((a) => a.slug === slug)!);
   const faqs = Array.from({ length: 11 }, (_, i) => i + 1).map((n) => ({
@@ -131,6 +134,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
 
+        <div className="mx-auto max-w-4xl px-4">
+          <Stats items={home.stats} />
+        </div>
+
         <section id="reviews" className={section}>
           <Heading label={t('testimonials.label')} title={t('testimonials.title')} desc={t('testimonials.desc')} />
           <VideoReviews videos={videos.slice(0, 6)} />
@@ -148,6 +155,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <div className="mt-8 text-center">
               <Note><strong>{t('problems.footer')}</strong> {t('problems.footerCont')}</Note>
             </div>
+          </div>
+        </section>
+
+        <section className={section}>
+          <Heading {...home.topics} />
+          <LinkCards items={TOPICS.map((x) => ({ href: `/${locale}/${x.slug}`, title: x.title[locale], text: x.sessions[locale] }))} />
+        </section>
+
+        <section id="check" className={section}>
+          <div className="mx-auto max-w-3xl">
+            <Picker locale={locale} />
+          </div>
+        </section>
+
+        <section className={section}>
+          <Heading label={home.tried.label} title={home.tried.title} />
+          <div className="mx-auto max-w-4xl">
+            <Cards items={home.tried.items} />
           </div>
         </section>
 
@@ -188,6 +213,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <h2 className="text-2xl font-bold">{t('terms.title')}</h2>
               <p>{t('terms.price')}</p>
               <p>{t('terms.refund')}</p>
+              <p>{home.fit}</p>
               <CtaButton className="self-start">{t('hero.cta')}</CtaButton>
             </Card>
           </div>

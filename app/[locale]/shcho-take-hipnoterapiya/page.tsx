@@ -79,7 +79,7 @@ const content: Record<Locale, ArticleContent> = {
         heading: 'Чи всіх можна загіпнотизувати?',
         paragraphs: [
           'Здатність входити в транс (гіпнабельність) у людей різна, але приблизно 80–85% входять у транс достатньої глибини для терапевтичної роботи. Високий інтелект і скептицизм не заважають — заважає лише небажання.',
-          'Гіпноз не працює проти волі. Якщо ви прийшли «перевірити, чи це спрацює», а не змінитися — результат буде слабшим. Якщо є реальна мета — майже завжди виходить.',
+          'Гіпноз не працює проти волі. Якщо ви прийшли «перевірити, чи це спрацює», а не змінитися — результат буде слабшим. Реальна мета помітно допомагає в роботі.',
         ],
       },
       {
@@ -168,7 +168,7 @@ const content: Record<Locale, ArticleContent> = {
         heading: 'Всех ли можно загипнотизировать?',
         paragraphs: [
           'Способность входить в транс (гипнабельность) у людей разная, но примерно 80–85% входят в транс достаточной глубины для терапевтической работы. Высокий интеллект и скептицизм не мешают — мешает только нежелание.',
-          'Гипноз не работает против воли. Если вы пришли «проверить, сработает ли», а не измениться — результат будет слабее. Если есть реальная цель — почти всегда получается.',
+          'Гипноз не работает против воли. Если вы пришли «проверить, сработает ли», а не измениться — результат будет слабее. Реальная цель заметно помогает в работе.',
         ],
       },
       {
@@ -257,7 +257,7 @@ const content: Record<Locale, ArticleContent> = {
         heading: 'Can everyone be hypnotized?',
         paragraphs: [
           'The ability to enter trance (hypnotizability) varies, but roughly 80–85% of people reach a depth sufficient for therapeutic work. High intelligence and skepticism do not get in the way; only unwillingness does.',
-          'Hypnosis does not work against your will. If you came to "see if it works" rather than to change, the result will be weaker. If there is a real goal, it almost always works.',
+          'Hypnosis does not work against your will. If you came to "see if it works" rather than to change, the result will be weaker. A real goal of your own helps the work a lot.',
         ],
       },
       {

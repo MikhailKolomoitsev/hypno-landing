@@ -38,16 +38,22 @@ export const SERVICE_RELATED: Record<string, string[]> = {
 
 /** Article slug -> closest articles, for contextual internal links. */
 export const ARTICLE_RELATED: Record<string, string[]> = {
-  'hipnoz-vid-fobiy': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-samootsinka-vpevnenist', 'shcho-take-hipnoterapiya'],
+  'hipnoz-vid-fobiy': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-samootsinka-vpevnenist', 'strakh-publichnykh-vystupiv'],
   'hipnoz-vid-prokrastynatsiyi': ['hipnoz-samootsinka-vpevnenist', 'yak-pereproshyty-mozok-dlya-hroshey', 'hipnoz-vid-tryvohy-panichni-ataky'],
-  'hipnoz-samootsinka-vpevnenist': ['hipnoz-vid-prokrastynatsiyi', 'hipnoz-vid-fobiy', 'yak-pereproshyty-mozok-dlya-hroshey'],
+  'hipnoz-samootsinka-vpevnenist': ['hipnoz-vid-prokrastynatsiyi', 'hipnoz-vid-fobiy', 'hipnoz-pislya-rozstavannya'],
   'hipnoz-vid-zalezhnostey': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-pry-depresiyi', 'shcho-take-hipnoterapiya'],
-  'shcho-take-hipnoterapiya': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-vid-fobiy', 'hipnoz-psykhosomatyka'],
-  'hipnoz-vid-tryvohy-panichni-ataky': ['hipnoz-vid-fobiy', 'hipnoz-vid-bezsonnya', 'hipnoz-psykhosomatyka'],
-  'hipnoz-vid-bezsonnya': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-pry-depresiyi', 'hipnoz-psykhosomatyka'],
+  'shcho-take-hipnoterapiya': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-vid-fobiy', 'mify-pro-hipnoz'],
+  'hipnoz-vid-tryvohy-panichni-ataky': ['hipnoz-vid-fobiy', 'hipnoz-vid-bezsonnya', 'samohipnoz'],
+  'hipnoz-vid-bezsonnya': ['hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-pry-depresiyi', 'hipnoz-pry-stresi-vyhoranni'],
   'hipnoz-psykhosomatyka': ['hipnoz-vid-boliu', 'hipnoz-vid-tryvohy-panichni-ataky', 'hipnoz-vid-bezsonnya'],
-  'hipnoz-vid-boliu': ['hipnoz-psykhosomatyka', 'hipnoz-vid-bezsonnya', 'shcho-take-hipnoterapiya'],
+  'hipnoz-vid-boliu': ['hipnoz-psykhosomatyka', 'hipnoz-vid-bezsonnya', 'pershyy-seans-hipnozu'],
   'hipnoz-pry-depresiyi': ['yak-zlizty-z-antydepresantiv', 'hipnoz-vid-bezsonnya', 'hipnoz-vid-tryvohy-panichni-ataky'],
   'yak-zlizty-z-antydepresantiv': ['hipnoz-pry-depresiyi', 'hipnoz-vid-bezsonnya', 'hipnoz-vid-tryvohy-panichni-ataky'],
   'yak-pereproshyty-mozok-dlya-hroshey': ['hipnoz-vid-prokrastynatsiyi', 'hipnoz-samootsinka-vpevnenist', 'shcho-take-hipnoterapiya'],
+  'pershyy-seans-hipnozu': ['mify-pro-hipnoz', 'shcho-take-hipnoterapiya', 'samohipnoz'],
+  'mify-pro-hipnoz': ['pershyy-seans-hipnozu', 'shcho-take-hipnoterapiya', 'samohipnoz'],
+  'samohipnoz': ['hipnoz-pry-stresi-vyhoranni', 'hipnoz-vid-bezsonnya', 'mify-pro-hipnoz'],
+  'strakh-publichnykh-vystupiv': ['hipnoz-vid-fobiy', 'hipnoz-samootsinka-vpevnenist', 'pershyy-seans-hipnozu'],
+  'hipnoz-pry-stresi-vyhoranni': ['samohipnoz', 'hipnoz-vid-bezsonnya', 'hipnoz-pry-depresiyi'],
+  'hipnoz-pislya-rozstavannya': ['hipnoz-samootsinka-vpevnenist', 'hipnoz-pry-depresiyi', 'hipnoz-pry-stresi-vyhoranni'],
 };

@@ -16,7 +16,7 @@ const references: Reference[] = [
 const content = {
   uk: {
     metaTitle: 'Гіпноз від куріння: кинути палити за 1–3 сесії | kolomoitsev.com',
-    metaDescription: 'Гіпноз допомагає кинути палити назавжди — без ломки і замінників. Як це працює, скільки сеансів потрібно, і чому це ефективніше від пластирів.',
+    metaDescription: 'Гіпнотерапія допомагає кинути палити без замінників нікотину. Як це працює, скільки сеансів потрібно, і чим це відрізняється від пластирів.',
     breadcrumb: 'Гіпноз — кинути палити',
     title1: 'Гіпноз від куріння:', title2: 'кинути палити за 1–3 сесії',
     lead: 'Куріння тримається не лише на фізичній залежності від нікотину — це ще й звичка, ритуал, частина дня. Гіпноз працює саме з цією психологічною частиною, тому й дає те, чого пластирі та жуйки дати не можуть.',
@@ -44,7 +44,7 @@ const content = {
   },
   ru: {
     metaTitle: 'Гипноз от курения: бросить курить за 1–3 сессии | kolomoitsev.com',
-    metaDescription: 'Гипноз помогает бросить курить навсегда — без ломки и заменителей. Как это работает, сколько сеансов нужно, и почему это эффективнее пластырей.',
+    metaDescription: 'Гипнотерапия помогает бросить курить без заменителей никотина. Как это работает, сколько сеансов нужно, и чем это отличается от пластырей.',
     breadcrumb: 'Гипноз — бросить курить',
     title1: 'Гипноз от курения:', title2: 'бросить курить за 1–3 сессии',
     lead: 'Курение держится не только на физической зависимости от никотина — это ещё и привычка, ритуал, часть дня. Гипноз работает именно с этой психологической частью, поэтому и даёт то, чего пластыри и жвачки дать не могут.',
@@ -72,7 +72,7 @@ const content = {
   },
   en: {
     metaTitle: 'Hypnosis to Quit Smoking: Stop in 1–3 Sessions | kolomoitsev.com',
-    metaDescription: 'Hypnosis helps you quit smoking for good, without withdrawal or substitutes. How it works, how many sessions you need, and why it beats patches.',
+    metaDescription: 'Hypnotherapy helps you quit smoking without nicotine substitutes. How it works, how many sessions you need, and how it differs from patches.',
     breadcrumb: 'Hypnosis to quit smoking',
     title1: 'Hypnosis to Quit Smoking:', title2: 'stop in 1–3 sessions',
     lead: 'Smoking is held in place not only by physical nicotine dependence but also by habit, ritual, a part of your day. Hypnosis works with exactly this psychological part, which is why it delivers what patches and gum cannot.',

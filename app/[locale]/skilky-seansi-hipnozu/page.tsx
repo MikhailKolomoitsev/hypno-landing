@@ -33,7 +33,7 @@ const content = {
     guaranteeTitle: 'Повернення коштів',
     guarantee: 'Якщо після сесії ви не відчуєте жодних змін — я повертаю гроші повністю, без запитань. Гарантувати лікування чи однаковий результат для кожного неможливо.',
     oneTitle: 'Чи можна зробити одну сесію і зупинитись?',
-    one: 'Так, цілком. Після першої зустрічі саме ви вирішуєте, чи йти далі. Я не продаю «пакети» і не вимагаю передоплати за кілька сесій наперед — кожна зустріч закрита сама по собі, зі своїм конкретним результатом.',
+    one: 'Так, цілком. Після першої зустрічі саме ви вирішуєте, чи йти далі. Я не продаю «пакети» і не вимагаю передоплати за кілька сесій наперед — кожна зустріч закрита сама по собі, зі своїм конкретним завданням.',
     ctaTitle: 'Дізнайтесь, скільки потрібно саме вам', ctaBefore: 'Напишіть кодове слово', ctaAfter: '— і я безкоштовно проконсультую по вашій ситуації',
   },
   ru: {
@@ -62,7 +62,7 @@ const content = {
     guaranteeTitle: 'Возврат денег',
     guarantee: 'Если после сессии вы не почувствуете никаких изменений — я возвращаю деньги полностью, без вопросов. Гарантировать излечение или одинаковый результат для каждого невозможно.',
     oneTitle: 'Можно ли сделать одну сессию и остановиться?',
-    one: 'Да, вполне. После первой встречи именно вы решаете, идти ли дальше. Я не продаю «пакеты» и не требую предоплаты за несколько сессий вперёд — каждая встреча закрыта сама по себе, со своим конкретным результатом.',
+    one: 'Да, вполне. После первой встречи именно вы решаете, идти ли дальше. Я не продаю «пакеты» и не требую предоплаты за несколько сессий вперёд — каждая встреча закрыта сама по себе, со своей конкретной задачей.',
     ctaTitle: 'Узнайте, сколько нужно именно вам', ctaBefore: 'Напишите кодовое слово', ctaAfter: '— и я бесплатно проконсультирую по вашей ситуации',
   },
   en: {
@@ -91,7 +91,7 @@ const content = {
     guaranteeTitle: 'Refunds',
     guarantee: 'If you feel no change at all after a session, I refund the full amount, no questions asked. Nobody can guarantee a cure or the same result for everyone.',
     oneTitle: 'Can I do one session and stop?',
-    one: 'Yes, absolutely. After the first meeting it is you who decides whether to continue. I do not sell "packages" or require prepayment for several sessions; each meeting is complete in itself, with its own concrete result.',
+    one: 'Yes, absolutely. After the first meeting it is you who decides whether to continue. I do not sell "packages" or require prepayment for several sessions; each meeting is complete in itself, with its own concrete goal.',
     ctaTitle: 'Find out how many you need', ctaBefore: 'Message me the code word', ctaAfter: 'and I will give you a free consultation on your situation',
   },
 } satisfies Record<Locale, unknown>;

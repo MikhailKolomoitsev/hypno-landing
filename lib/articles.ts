@@ -20,6 +20,96 @@ export type ArticleMeta = {
  */
 export const ARTICLES: ArticleMeta[] = [
   {
+    slug: 'pershyy-seans-hipnozu',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Перший сеанс гіпнозу: як підготуватися і що буде",
+      ru: "Первый сеанс гипноза: как подготовиться и что будет",
+      en: "Your First Hypnosis Session: How to Prepare and What Happens",
+    },
+    short: {
+      uk: "Що відбувається на першій зустрічі, що підготувати вдома і які запитання поставити.",
+      ru: "Что происходит на первой встрече, что подготовить дома и какие вопросы задать.",
+      en: "What happens at the first meeting, what to set up at home and which questions to ask.",
+    },
+  },
+  {
+    slug: 'mify-pro-hipnoz',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Міфи про гіпноз: що правда, а що з кіно",
+      ru: "Мифы о гипнозе: что правда, а что из кино",
+      en: "Myths About Hypnosis: What Is True and What Comes From Films",
+    },
+    short: {
+      uk: "Втрата контролю, «не вийти з трансу», слабка воля: розбираємо поширені страхи.",
+      ru: "Потеря контроля, «не выйти из транса», слабая воля: разбираем частые страхи.",
+      en: "Losing control, getting stuck in trance, weak willpower: common fears explained.",
+    },
+  },
+  {
+    slug: 'samohipnoz',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Самогіпноз для спокою: проста вправа на 5 хвилин",
+      ru: "Самогипноз для спокойствия: простое упражнение на 5 минут",
+      en: "Self-Hypnosis for Calm: A Simple 5-Minute Exercise",
+    },
+    short: {
+      uk: "Коротка безпечна практика для заспокоєння перед сном чи важливою справою.",
+      ru: "Короткая безопасная практика, чтобы успокоиться перед сном или важным делом.",
+      en: "A short, safe practice to settle down before sleep or an important task.",
+    },
+  },
+  {
+    slug: 'strakh-publichnykh-vystupiv',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Страх публічних виступів: як із ним працює гіпнотерапія",
+      ru: "Страх публичных выступлений: как с ним работает гипнотерапия",
+      en: "Fear of Public Speaking: How Hypnotherapy Works With It",
+    },
+    short: {
+      uk: "Тремтіння голосу, порожня голова і уникання сцени: звідки це і що з цим робити.",
+      ru: "Дрожащий голос, пустая голова и избегание сцены: откуда это и что делать.",
+      en: "Shaky voice, blank mind, avoiding the stage: where it comes from and what to do.",
+    },
+  },
+  {
+    slug: 'hipnoz-pry-stresi-vyhoranni',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Гіпноз при стресі та вигоранні: як відновити опору",
+      ru: "Гипноз при стрессе и выгорании: как вернуть опору",
+      en: "Hypnosis for Stress and Burnout: Finding Your Footing Again",
+    },
+    short: {
+      uk: "Коли відпочинок не відновлює: ознаки вигорання і чим може допомогти гіпнотерапія.",
+      ru: "Когда отдых не восстанавливает: признаки выгорания и чем может помочь гипнотерапия.",
+      en: "When rest does not restore you: signs of burnout and how hypnotherapy may help.",
+    },
+  },
+  {
+    slug: 'hipnoz-pislya-rozstavannya',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    title: {
+      uk: "Як пережити розставання: чим допомагає гіпнотерапія",
+      ru: "Как пережить расставание: чем помогает гипнотерапия",
+      en: "Getting Over a Breakup: How Hypnotherapy Can Help",
+    },
+    short: {
+      uk: "Нав’язливі думки про колишнього партнера, провина і порожнеча: як із цим працювати.",
+      ru: "Навязчивые мысли о бывшем партнёре, вина и пустота: как с этим работать.",
+      en: "Looping thoughts about an ex, guilt and emptiness: how to work with them.",
+    },
+  },
+  {
     slug: 'hipnoz-vid-fobiy',
     published: '2026-10-13',
     modified: '2026-10-13',
