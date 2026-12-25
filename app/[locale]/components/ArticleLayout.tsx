@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import JsonLd from '../../components/JsonLd';
 import { setRequestLocale } from 'next-intl/server';
-import { ARTICLE_RELATED, SERVICE_PAGES } from '../../../lib/pages';
+import { ARTICLE_RELATED, SERVICE_PAGES, JOB_TITLE } from '../../../lib/pages';
 import Faq from './Faq';
 import PageShell, { ClosingCta, PageTitle } from './PageShell';
 import { Block, Cards, CheckList, LinkCards, Note, Steps } from './blocks';
@@ -58,17 +58,17 @@ const UI: Record<Locale, {
   uk: {
     home: 'Головна', book: 'Записатися', faq: 'Часті запитання', references: 'Джерела',
     readAlso: 'Читайте також', published: 'Опубліковано', author: 'Михайло Коломийцев',
-    jobTitle: 'Гіпнотерапевт', disclaimerTitle: 'Важливо', allArticles: 'Усі статті',
+    jobTitle: JOB_TITLE.uk, disclaimerTitle: 'Важливо', allArticles: 'Усі статті',
   },
   ru: {
     home: 'Главная', book: 'Записаться', faq: 'Частые вопросы', references: 'Источники',
     readAlso: 'Читайте также', published: 'Опубликовано', author: 'Михаил Коломойцев',
-    jobTitle: 'Гипнотерапевт', disclaimerTitle: 'Важно', allArticles: 'Все статьи',
+    jobTitle: JOB_TITLE.ru, disclaimerTitle: 'Важно', allArticles: 'Все статьи',
   },
   en: {
     home: 'Home', book: 'Book a session', faq: 'FAQ', references: 'References',
     readAlso: 'Read also', published: 'Published', author: 'Mykhailo Kolomoitsev',
-    jobTitle: 'Hypnotherapist', disclaimerTitle: 'Important', allArticles: 'All articles',
+    jobTitle: JOB_TITLE.en, disclaimerTitle: 'Important', allArticles: 'All articles',
   },
 };
 

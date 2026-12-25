@@ -4,9 +4,9 @@ import type { NextRequest } from 'next/server';
 export const runtime = 'edge';
 
 const TAGLINE: Record<string, string> = {
-  uk: 'Гіпнотерапія онлайн · Михайло Коломийцев',
-  ru: 'Гипнотерапия онлайн · Михаил Коломойцев',
-  en: 'Online hypnotherapy · Mykhailo Kolomoitsev',
+  uk: 'Глибинна робота з підсвідомістю · Михайло Коломийцев',
+  ru: 'Глубинная работа с подсознанием · Михаил Коломойцев',
+  en: 'Deep subconscious work · Mykhailo Kolomoitsev',
 };
 
 // Satori's default font has no Cyrillic. Google Fonts' `text=` param returns a single
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
   const title = (searchParams.get('title') ?? 'kolomoitsev.com').slice(0, 140);
   const locale = searchParams.get('locale') ?? 'uk';
   const tagline = TAGLINE[locale] ?? TAGLINE.uk;
-  const font = await loadFont(`${title}${tagline}kolomoitsev.comCertified Master Hypnotherapist`);
+  const font = await loadFont(`${title}${tagline}kolomoitsev.com`);
   const fontSize = title.length > 70 ? 52 : title.length > 45 ? 60 : 72;
 
   return new ImageResponse(
@@ -59,7 +59,6 @@ export async function GET(req: NextRequest) {
         <div style={{ fontSize, fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.03em', maxWidth: 1000 }}>{title}</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 26, color: '#86efac' }}>
           <span>{tagline}</span>
-          <span style={{ color: '#6b7280' }}>Certified Master Hypnotherapist</span>
         </div>
       </div>
     ),

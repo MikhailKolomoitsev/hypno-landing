@@ -6,15 +6,15 @@ import Faq from './Faq';
 import PageShell, { ClosingCta, PageTitle } from './PageShell';
 import { Block, LinkCards } from './blocks';
 import { ARTICLES, BASE_URL, LOCALES, TELEGRAM_URL, ogImage, type Locale } from '../../../lib/articles';
-import { SERVICE_RELATED } from '../../../lib/pages';
+import { SERVICE_RELATED, JOB_TITLE } from '../../../lib/pages';
 
 export type Faq = { q: string; a: string };
 export type Reference = { label: string; url: string };
 
 export const UI: Record<Locale, { home: string; book: string; author: string; jobTitle: string; cert: string; references: string; readAlso: string }> = {
-  uk: { home: 'Головна', book: 'Записатися', author: 'Михайло Коломийцев', jobTitle: 'Гіпнотерапевт', cert: 'Certified Master Hypnotherapist', references: 'Джерела', readAlso: 'Читайте також' },
-  ru: { home: 'Главная', book: 'Записаться', author: 'Михаил Коломойцев', jobTitle: 'Гипнотерапевт', cert: 'Certified Master Hypnotherapist', references: 'Источники', readAlso: 'Читайте также' },
-  en: { home: 'Home', book: 'Book a session', author: 'Mykhailo Kolomoitsev', jobTitle: 'Hypnotherapist', cert: 'Certified Master Hypnotherapist', references: 'References', readAlso: 'Read also' },
+  uk: { home: 'Головна', book: 'Записатися', author: 'Михайло Коломийцев', jobTitle: JOB_TITLE.uk, cert: 'Certified Master Hypnotherapist', references: 'Джерела', readAlso: 'Читайте також' },
+  ru: { home: 'Главная', book: 'Записаться', author: 'Михаил Коломойцев', jobTitle: JOB_TITLE.ru, cert: 'Certified Master Hypnotherapist', references: 'Источники', readAlso: 'Читайте также' },
+  en: { home: 'Home', book: 'Book a session', author: 'Mykhailo Kolomoitsev', jobTitle: JOB_TITLE.en, cert: 'Certified Master Hypnotherapist', references: 'References', readAlso: 'Read also' },
 };
 
 const OG_LOCALE: Record<Locale, string> = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_US' };

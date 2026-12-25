@@ -16,6 +16,10 @@ export const SERVICE_PAGES: ServicePage[] = [
 
 export const SITE_NAME: Record<Locale, string> = { uk: 'Михайло Коломийцев', ru: 'Михаил Коломойцев', en: 'Mykhailo Kolomoitsev' };
 
+export const BRAND: Record<Locale, string> = { uk: 'Глибинна робота з підсвідомістю', ru: 'Глубинная работа с подсознанием', en: 'Deep subconscious work' };
+
+export const JOB_TITLE: Record<Locale, string> = { uk: 'Фахівець із глибинної роботи з підсвідомістю', ru: 'Специалист по глубинной работе с подсознанием', en: 'Deep subconscious work practitioner' };
+
 export const STICKY_CTA: Record<Locale, string> = { uk: 'Безкоштовні 30 хвилин', ru: 'Бесплатные 30 минут', en: 'Free 30 minutes' };
 
 export const NAV_UI: Record<Locale, { home: string; pages: string; method: string; articles: string; allArticles: string; book: string; menu: string }> = {

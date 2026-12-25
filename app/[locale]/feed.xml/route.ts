@@ -2,7 +2,7 @@ import { ARTICLES, BASE_URL, LOCALES, isLocale } from '../../../lib/articles';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const TITLE = { uk: 'Статті про гіпнотерапію — Михайло Коломийцев', ru: 'Статьи о гипнотерапии — Михаил Коломойцев', en: 'Hypnotherapy articles — Mykhailo Kolomoitsev' };
+const TITLE = { uk: 'Статті про гіпноз і підсвідомість — Михайло Коломийцев', ru: 'Статьи о гипнозе и подсознании — Михаил Коломойцев', en: 'Articles on hypnosis and the subconscious — Mykhailo Kolomoitsev' };
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));

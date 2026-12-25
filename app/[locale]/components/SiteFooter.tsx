@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { ARTICLES, TELEGRAM_URL, type Locale } from '@/lib/articles';
-import { NAV_UI, SERVICE_PAGES, SITE_NAME } from '@/lib/pages';
+import { BRAND, NAV_UI, SERVICE_PAGES, SITE_NAME } from '@/lib/pages';
 
 const FOOTER_UI: Record<Locale, { services: string; contact: string; telegram: string; cert: string; disclaimer: string }> = {
-  uk: { services: 'Послуги', contact: 'Контакти', telegram: 'Написати в Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Гіпнотерапія не замінює медичну допомогу. Інформація на сайті має ознайомчий характер.' },
-  ru: { services: 'Услуги', contact: 'Контакты', telegram: 'Написать в Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Гипнотерапия не заменяет медицинскую помощь. Информация на сайте носит ознакомительный характер.' },
-  en: { services: 'Services', contact: 'Contact', telegram: 'Message on Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Hypnotherapy does not replace medical care. Information on this site is for general guidance only.' },
+  uk: { services: 'Послуги', contact: 'Контакти', telegram: 'Написати в Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Робота з підсвідомістю не замінює медичну допомогу. Інформація на сайті має ознайомчий характер.' },
+  ru: { services: 'Услуги', contact: 'Контакты', telegram: 'Написать в Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Работа с подсознанием не заменяет медицинскую помощь. Информация на сайте носит ознакомительный характер.' },
+  en: { services: 'Services', contact: 'Contact', telegram: 'Message on Telegram', cert: 'Certified Master Hypnotherapist · International Academy of Hypnosis, London', disclaimer: 'Subconscious work does not replace medical care. Information on this site is for general guidance only.' },
 };
 
 /** Site-wide footer with the internal link graph: services, newest articles (the rest are on /blog), contact. */
@@ -34,7 +34,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
           <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className={link}>{ui.telegram}</a>
           <a href="https://wa.me/380671867857" target="_blank" rel="noopener noreferrer" className={link}>WhatsApp</a>
           <Link href={`/${locale}`} className={link}>{nav.home}</Link>
-          <p className="mt-5 text-xs leading-relaxed text-(--neu-text-muted)">{SITE_NAME[locale]}<br />{ui.cert}</p>
+          <p className="mt-5 text-xs leading-relaxed text-(--neu-text-muted)">{BRAND[locale]} · {SITE_NAME[locale]}<br />{ui.cert}</p>
         </div>
       </div>
       <p className="mt-10 text-xs text-(--neu-text-muted)">{ui.disclaimer} © {new Date().getFullYear()} kolomoitsev.com</p>

@@ -18,7 +18,7 @@ type Locale = "ru" | "uk" | "en";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kolomoitsev.com"),
-  title: "Hypnotherapy — kolomoitsev.com",
+  title: "Deep subconscious work — kolomoitsev.com",
   robots: { index: true, follow: true },
 };
 

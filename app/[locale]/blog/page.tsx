@@ -9,23 +9,23 @@ import JsonLd from '../../components/JsonLd';
 
 const T: Record<Locale, { title: string; description: string; h1a: string; h1b: string; lead: string; home: string; book: string; crumb: string }> = {
   uk: {
-    title: 'Статті про гіпнотерапію | kolomoitsev.com',
-    description: 'Статті сертифікованого гіпнотерапевта: гіпноз від болю, депресії, тривоги, залежностей, психосоматика та практичні вправи.',
-    h1a: 'Статті', h1b: 'про гіпнотерапію',
+    title: 'Статті про гіпноз і підсвідомість | kolomoitsev.com',
+    description: 'Статті сертифікованого фахівця: гіпноз від болю, депресії, тривоги, залежностей, психосоматика та практичні вправи.',
+    h1a: 'Статті', h1b: 'про гіпноз і підсвідомість',
     lead: 'Без магії й обіцянок: як працює гіпноз, що показують дослідження і чого реально очікувати від сесій.',
     home: 'Головна', book: 'Записатися', crumb: 'Статті',
   },
   ru: {
-    title: 'Статьи о гипнотерапии | kolomoitsev.com',
-    description: 'Статьи сертифицированного гипнотерапевта: гипноз от боли, депрессии, тревоги, зависимостей, психосоматика и практические упражнения.',
-    h1a: 'Статьи', h1b: 'о гипнотерапии',
+    title: 'Статьи о гипнозе и подсознании | kolomoitsev.com',
+    description: 'Статьи сертифицированного специалиста: гипноз от боли, депрессии, тревоги, зависимостей, психосоматика и практические упражнения.',
+    h1a: 'Статьи', h1b: 'о гипнозе и подсознании',
     lead: 'Без магии и обещаний: как работает гипноз, что показывают исследования и чего реально ожидать от сессий.',
     home: 'Главная', book: 'Записаться', crumb: 'Статьи',
   },
   en: {
-    title: 'Articles on Hypnotherapy | kolomoitsev.com',
-    description: 'Articles by a certified hypnotherapist: hypnosis for pain, depression, anxiety, addictions, psychosomatic symptoms and practical exercises.',
-    h1a: 'Articles', h1b: 'on hypnotherapy',
+    title: 'Articles on Hypnosis and the Subconscious | kolomoitsev.com',
+    description: 'Articles by a certified practitioner: hypnosis for pain, depression, anxiety, addictions, psychosomatic symptoms and practical exercises.',
+    h1a: 'Articles', h1b: 'on hypnosis and the subconscious',
     lead: 'No magic, no promises: how hypnosis works, what research shows and what to realistically expect from sessions.',
     home: 'Home', book: 'Book a session', crumb: 'Articles',
   },
